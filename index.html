@@ -1,374 +1,948 @@
-<!doctype html>
+  
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Beyond the Divide — exploring gender inequality and women's representation through geography, data and development.">
-<title>Beyond the Divide | Gender & Development</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Beyond the Divide: exploring gender inequality, women's political representation and development.">
+  <title>Beyond the Divide | Gender & Development</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 <div class="shell">
-<aside class="sidebar" id="sidebar">
-<a class="brand" href="#home"><span class="brand-mark">BD</span><span class="brand-name">BEYOND<br><small>THE DIVIDE</small></span></a>
-<div class="side-label">RESEARCH JOURNAL</div>
-<nav class="navigation">
-<button class="nav-button active" data-page="home">⌂ Home</button>
-<button class="nav-button" data-page="issue">◈ The Issue</button>
-<button class="nav-button" data-page="india">⌖ India</button>
-<button class="nav-button" data-page="trends">⌁ Trends</button>
-<button class="nav-button" data-page="indicator">◎ Development Indicator</button>
-<button class="nav-button" data-page="criterion-b">⌕ Criterion B</button>
-<button class="nav-button" data-page="criterion-c">▥ Criterion C</button>
-<button class="nav-button" data-page="criterion-d">✧ Criterion D</button>
-<button class="nav-button" data-page="sources">▤ Sources</button>
-<button class="nav-button" data-page="about">◉ About Me</button>
-</nav>
-<div class="sidebar-foot"><span class="gold-dot"></span>Geography · Development · Equity</div>
-</aside>
 
-<main class="main">
-<header class="topbar">
-<button class="mobile-menu" id="mobileMenu">☰</button>
-<span class="topbar-kicker">A GEOGRAPHICAL INVESTIGATION</span>
-<span class="topbar-tag">MYP · DEVELOPMENT</span>
-</header>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-goto="home">
+      <span class="brand-mark">BD</span>
+      <span class="brand-name">
+        BEYOND THE DIVIDE
+        <small><br>GENDER · GEOGRAPHY · DEVELOPMENT</small>
+      </span>
+    </a>
 
-<div class="content-wrap">
+    <div class="side-label">EXPLORE THE RESEARCH</div>
 
-<!-- HOME -->
-<section class="page active" id="home">
-<div class="hero-grid">
-<div class="hero-copy">
-<p class="eyebrow">GENDER · POWER · PLACE</p>
-<h1>Beyond<br><em>the Divide.</em></h1>
-<p class="hero-lede">A geographical investigation into the differences in women's representation in national parliaments—and the factors shaping those differences.</p>
-<div class="hero-actions">
-<button class="primary-btn" data-goto="indicator">Explore the data ↗</button>
-<button class="text-btn" data-goto="issue">Understand the issue</button>
-</div>
-<div class="hero-meta"><span>GLOBAL DEVELOPMENT</span><span>·</span><span>SDG 5: GENDER EQUALITY</span></div>
-</div>
-<div class="hero-visual">
-<img src="" data-commons-search="women parliament meeting women leaders" alt="Women participating in a public meeting" class="hero-image">
-<div class="image-caption">Representation shapes whose voices are heard.</div>
-<div class="hero-stamp">VOICE<br>·<br>POWER</div>
-</div>
-</div>
+    <nav class="navigation">
+      <button class="nav-button active" data-page="home">Home</button>
+      <button class="nav-button" data-page="issue">The Issue</button>
+      <button class="nav-button" data-page="india">India</button>
+      <button class="nav-button" data-page="trends">Trends</button>
+      <button class="nav-button" data-page="indicator">Development Indicator</button>
+      <button class="nav-button" data-page="criterion-b">Criterion B</button>
+      <button class="nav-button" data-page="criterion-c">Criterion C</button>
+      <button class="nav-button" data-page="criterion-d">Criterion D</button>
+      <button class="nav-button" data-page="sources">Sources</button>
+      <button class="nav-button" data-page="about">About Me</button>
+    </nav>
 
-<div class="quote-strip"><span class="quote-mark">“</span><p>Representation is not simply a number—it is a window into access, participation and power.</p></div>
+    <div class="sidebar-foot">
+      <span class="gold-dot"></span>
+      MYP 3 · INTEGRATED HUMANITIES
+    </div>
+  </aside>
 
-<div class="section-heading"><div><p class="eyebrow">THE INVESTIGATION</p><h2>What are we asking?</h2></div></div>
-<div class="question-card">
-<span class="card-index">RESEARCH QUESTION</span>
-<h3>To what extent does women's representation in national parliaments differ between countries, and how can geographical, social, economic and political factors help explain these differences?</h3>
-</div>
+  <main class="main">
 
-<div class="two-col">
-<div class="info-card"><p class="eyebrow">STATEMENT OF INQUIRY</p><h3>Unequal access to opportunities and decision-making can shape quality of life and influence the sustainable development of communities.</h3></div>
-<div class="info-card muted-card"><p class="eyebrow">GLOBAL CONTEXT</p><h3>Fairness &amp; Development</h3><p>Examining how opportunities, institutions and resources differ across places—and how these differences influence people's lives.</p></div>
-</div>
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+      <span class="topbar-kicker">A STUDY OF GENDER AND DEVELOPMENT</span>
+      <span class="topbar-tag">MYP 3 · 8H</span>
+    </header>
 
-<div class="section-heading"><div><p class="eyebrow">IB &amp; DEVELOPMENT CONNECTION</p><h2>The ideas guiding this investigation</h2></div></div>
-<div class="feature-grid three">
-<article class="feature-card"><span class="feature-number">KEY CONCEPT</span><h3>Systems</h3><p>Political institutions and social systems influence who can participate in decisions and how representation is organised.</p></article>
-<article class="feature-card"><span class="feature-number">GLOBAL CONTEXT</span><h3>Fairness &amp; Development</h3><p>The investigation considers how opportunities, resources and decision-making differ between places.</p></article>
-<article class="feature-card"><span class="feature-number">DEVELOPMENT STRAND</span><h3>Social development</h3><p>Inclusive participation, access to opportunity and stronger communities are important parts of sustainable development.</p></article>
-</div>
+    <div class="content-wrap">
 
-<div class="section-heading"><div><p class="eyebrow">A CONNECTED ISSUE</p><h2>Why this investigation matters</h2></div></div>
-<div class="feature-grid three">
-<article class="feature-card"><span class="feature-number">01</span><h3>Political voice</h3><p>Who participates in decisions can affect whose needs, experiences and priorities are considered.</p></article>
-<article class="feature-card"><span class="feature-number">02</span><h3>Uneven geography</h3><p>Representation varies between countries and regions, shaped by institutions, history and social conditions.</p></article>
-<article class="feature-card"><span class="feature-number">03</span><h3>Development</h3><p>Participation connects to inclusive institutions and progress towards Sustainable Development Goal 5.</p></article>
-</div>
-<div class="callout-banner"><div><p class="eyebrow">FOLLOW THE EVIDENCE</p><h2>Patterns. Places. Possibilities.</h2><p>Explore the indicator, compare countries, and investigate what the data can—and cannot—tell us.</p></div><button class="primary-btn" data-goto="trends">Explore trends ↗</button></div>
-</section>
+      <!-- HOME -->
+      <section class="page active" id="home">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">GENDER · POWER · OPPORTUNITY</p>
+            <h1>Beyond the <em>Divide.</em></h1>
+            <p class="hero-lede">
+              Understanding how gender inequality shapes opportunities,
+              representation and the development of communities around the world.
+            </p>
 
-<!-- THE ISSUE -->
-<section class="page" id="issue">
-<div class="page-intro"><p class="eyebrow">01 · CONTEXT</p><h1>The issue</h1><p class="intro-text">Gender inequality describes unequal rights, opportunities, treatment or access experienced in relation to gender. Political representation is one measurable part of a wider issue.</p></div>
-<div class="image-feature"><img src="" data-commons-search="women participating public meeting community" alt="Women participating in a public meeting"><div class="image-feature-caption">Participation in public life can influence the priorities of institutions.</div></div>
-<div class="section-heading"><div><p class="eyebrow">UNDERSTANDING THE ISSUE</p><h2>What can shape representation?</h2></div></div>
-<div class="feature-grid two">
-<article class="feature-card"><span class="feature-number">A</span><h3>Social factors</h3><p>Social expectations, access to education, unpaid care responsibilities, discrimination and attitudes about leadership can influence participation in public life.</p></article>
-<article class="feature-card"><span class="feature-number">B</span><h3>Economic factors</h3><p>Financial resources, employment opportunities, income inequality and access to networks may affect the ability to campaign or enter political careers.</p></article>
-<article class="feature-card"><span class="feature-number">C</span><h3>Political &amp; institutional factors</h3><p>Electoral systems, party recruitment, quota policies, political culture, safety and institutional rules may influence the proportion of women elected.</p></article>
-<article class="feature-card"><span class="feature-number">D</span><h3>Historical &amp; geographical factors</h3><p>Colonial histories, social movements, conflict, regional traditions and differing political institutions can shape outcomes in distinct places.</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">CONSEQUENCES &amp; CONNECTIONS</p><h2>Why participation matters</h2></div></div>
-<div class="split-story">
-<div><h3>Representation and decision-making</h3><p>Political representation is about more than the presence of individuals in office. It can influence which issues receive attention, the diversity of perspectives in debate, public trust and the legitimacy of institutions.</p><p>However, representation alone does not guarantee particular policies or outcomes. Political influence also depends on party structures, committees, leadership, institutional power and the broader political environment.</p></div>
-<div class="stat-panel"><span class="stat-label">GLOBAL GOAL</span><div class="stat-large">SDG <em>5</em></div><p>Achieve gender equality and empower all women and girls.</p><a href="https://sdgs.un.org/goals/goal5" target="_blank" rel="noopener">Explore Goal 5 ↗</a></div>
-</div>
-<div class="section-heading"><div><p class="eyebrow">THINK GEOGRAPHICALLY</p><h2>One indicator, many explanations</h2></div></div>
-<div class="info-card"><p>Countries cannot be explained by a single statistic. A parliament's gender composition may be linked to electoral rules, political parties, movements, education, social norms, economic conditions and historical context. Correlation does not prove causation, and national averages may hide regional or local differences.</p></div>
-</section>
+            <div class="hero-actions">
+              <button class="primary-btn" data-goto="issue">Explore the issue</button>
+              <button class="text-btn" data-goto="indicator">View the data →</button>
+            </div>
 
-<!-- INDIA -->
-<section class="page" id="india">
-<div class="page-intro"><p class="eyebrow">02 · COUNTRY CASE STUDY</p><h1>India</h1><p class="intro-text">A country case study of women's political participation, historical activism, structural challenges and ongoing efforts to expand representation.</p></div>
-<div class="country-banner"><img src="" data-commons-search="Parliament House New Delhi India" alt="Indian Parliament building"><div class="country-banner-text"><span>COUNTRY FOCUS</span><h2>India's journey<br>towards representation</h2></div></div>
-<div class="section-heading"><div><p class="eyebrow">THE CONTEXT</p><h2>Representation in India</h2></div></div>
-<div class="two-col">
-<div class="info-card"><h3>National parliament</h3><p>Representation in India's national legislature is influenced by political parties, electoral competition, campaign resources, social structures, and constitutional and legal changes. The share of women elected is a useful indicator, but it does not capture all political participation.</p></div>
-<div class="info-card"><h3>Local participation</h3><p>Constitutional provisions reserving seats for women in local government have expanded opportunities for participation in Panchayati Raj institutions. The local experience varies across regions and communities.</p></div>
-</div>
-<div class="section-heading"><div><p class="eyebrow">PEOPLE &amp; CHANGE</p><h2>Three influential leaders</h2></div><p class="section-note">Profiles of women whose work challenged barriers and shaped public life.</p></div>
-<div class="leader-grid">
-<article class="leader-card"><img src="" data-commons-search="Savitribai Phule portrait" alt="Portrait of Savitribai Phule"><div class="leader-content"><span class="leader-era">19TH CENTURY · EDUCATION</span><h3>Savitribai Phule</h3><p>Educator and social reformer who worked to expand education for girls and marginalized communities. Alongside Jyotirao Phule, she helped establish a pioneering school for girls in Pune in 1848. Her work challenged exclusion from education and caste-based discrimination.</p><p class="leader-connection"><strong>Connection:</strong> Education can be an important foundation for access, agency and participation in society.</p></div></article>
-<article class="leader-card"><img src="" data-commons-search="Aruna Roy activist portrait" alt="Portrait of Aruna Roy"><div class="leader-content"><span class="leader-era">CONTEMPORARY · ACCOUNTABILITY</span><h3>Aruna Roy</h3><p>Social activist and co-founder of the Mazdoor Kisan Shakti Sangathan (MKSS), known for work on transparency, workers' rights and the Right to Information movement. Her activism has connected grassroots participation with accountability in public institutions.</p><p class="leader-connection"><strong>Connection:</strong> Citizen participation and access to information can strengthen accountability and democratic processes.</p></div></article>
-<article class="leader-card"><img src="" data-commons-search="Medha Patkar activist portrait" alt="Portrait of Medha Patkar"><div class="leader-content"><span class="leader-era">CONTEMPORARY · SOCIAL MOVEMENT</span><h3>Medha Patkar</h3><p>Social activist associated with the Narmada Bachao Andolan, which raised questions about displacement, livelihoods, development projects and the rights of affected communities. Her work brought local concerns into broader public debate.</p><p class="leader-connection"><strong>Connection:</strong> Development decisions can affect communities unevenly, and participation is central to debates over fairness.</p></div></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">POLICY &amp; PARTICIPATION</p><h2>Initiatives and ongoing debates</h2></div></div>
-<div class="timeline">
-<div class="timeline-item"><span class="timeline-date">1992–93</span><div><h3>73rd and 74th Constitutional Amendments</h3><p>Established constitutional frameworks for local self-government and reservation of at least one-third of seats for women in many local elected bodies, with state-level variation and implementation.</p></div></div>
-<div class="timeline-item"><span class="timeline-date">2023</span><div><h3>Constitution (106th Amendment) Act</h3><p>Provides for reservation of one-third of seats for women in the Lok Sabha, state legislative assemblies and the Delhi legislative assembly, subject to the implementation framework including census and delimitation provisions.</p></div></div>
-<div class="timeline-item"><span class="timeline-date">ONGOING</span><div><h3>Participation, access and representation</h3><p>Debates continue about representation, political leadership, gender-based barriers, party selection, safety, access to resources and the implementation of policy.</p></div></div>
-</div>
-<div class="info-card"><p class="eyebrow">CASE STUDY LIMIT</p><p>These profiles demonstrate different forms of public leadership and activism. They are not a substitute for statistical analysis of elected representation, and individual examples cannot represent all experiences across India.</p></div>
-</section>
+            <div class="hero-meta">
+              <span>GLOBAL DEVELOPMENT</span>
+              <span>•</span>
+              <span>WOMEN'S REPRESENTATION</span>
+            </div>
+          </div>
 
-<!-- TRENDS -->
-<section class="page" id="trends">
-<div class="page-intro"><p class="eyebrow">03 · PATTERNS OVER TIME</p><h1>Trends &amp; comparisons</h1><p class="intro-text">Explore how women's representation changes across time and regions. These patterns are descriptive; they do not establish the causes of differences.</p></div>
-<div class="mini-visual"><img class="mini-visual-image" src="" data-commons-search="women parliament chamber assembly" alt="A view of national parliaments and political representation."><p>A view of national parliaments and political representation.</p></div>
-<div class="chart-card">
-<div class="chart-head"><div><p class="eyebrow">GLOBAL TREND</p><h2>Women in national parliaments</h2></div><span class="chart-source">World Bank · SG.GEN.PARL.ZS</span></div>
-<div class="chart-controls"><label for="trendStart">Start year</label><select id="trendStart"></select><label for="trendEnd">End year</label><select id="trendEnd"></select><button class="small-btn" id="trendLoad">Update chart</button></div>
-<div class="chart-container"><canvas id="trendChart"></canvas></div>
-<p class="chart-foot">The series is a World Bank indicator. Latest values and availability vary by year. If data cannot load, the chart displays a connection notice.</p>
-</div>
-<div class="section-heading"><div><p class="eyebrow">HOW TO READ THE PATTERN</p><h2>Questions to investigate</h2></div></div>
-<div class="feature-grid three">
-<article class="feature-card"><h3>Change</h3><p>Does representation increase, decrease or fluctuate over the selected period? How consistent is the trend?</p></article>
-<article class="feature-card"><h3>Difference</h3><p>How far apart are country values? Are differences large or small compared with the overall pattern?</p></article>
-<article class="feature-card"><h3>Explanation</h3><p>Which political, economic, social or historical factors might help explain the observed differences?</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">REGIONAL COMPARISON</p><h2>Compare selected countries</h2></div></div>
-<div class="chart-card">
-<div class="chart-controls"><label for="compareYear">Year</label><select id="compareYear"></select><button class="small-btn" id="compareLoad">Load comparison</button></div>
-<div class="chart-container"><canvas id="compareChart"></canvas></div>
-<div id="compareTable" class="data-table-wrap"></div>
-</div>
-</section>
+          <div class="hero-visual">
+            <img class="hero-image"
+              src=""
+              data-commons-search="women leaders community group women meeting"
+              alt="Women working together in a community">
+            <div class="hero-stamp">EQUALITY<br>IS PROGRESS</div>
+            <p class="image-caption">Representation begins when every voice has the opportunity to be heard.</p>
+          </div>
+        </div>
 
-<!-- DEVELOPMENT INDICATOR -->
-<section class="page" id="indicator">
-<div class="page-intro"><p class="eyebrow">04 · DATA EXPLORER</p><h1>Development indicator</h1><p class="intro-text">Explore women's representation in national parliaments and related development indicators using country-level data.</p></div>
-<div class="mini-visual"><img class="mini-visual-image" src="" data-commons-search="world map data visualization atlas geography" alt="Geographical data helps reveal patterns between countries."><p>Geographical data helps reveal patterns between countries.</p></div>
-<div class="indicator-definition"><div><span class="indicator-code">SG.GEN.PARL.ZS</span><h2>Women in national parliaments (%)</h2><p>The proportion of seats held by women in national parliaments, reported as a percentage. This indicator can be used to compare representation across countries and over time.</p></div><div class="indicator-value">%</div></div>
-<div class="map-controls">
-<div><label for="mapIndicator">Indicator</label><select id="mapIndicator"><option value="SG.GEN.PARL.ZS">Women in national parliaments (%)</option><option value="SP.ADO.TFRT">Adolescent fertility rate</option><option value="SH.STA.MMRT">Maternal mortality ratio</option></select></div>
-<div><label for="mapYear">Year</label><select id="mapYear"></select></div>
-<button class="primary-btn" id="mapLoad">Update map</button>
-</div>
-<div class="map-card">
-<div id="worldMap" role="application" aria-label="Interactive world map"></div>
-<div class="map-legend" id="mapLegend"><span>Lower</span><div class="legend-gradient"></div><span>Higher</span><span class="legend-no-data"><i></i>No data</span></div>
-<div id="mapStatus" class="map-status">Loading map data…</div>
-</div>
-<div class="indicator-bottom">
-<div class="chart-card"><div class="chart-head"><div><p class="eyebrow">COUNTRY DISTRIBUTION</p><h2>Highest available values</h2></div></div><div class="chart-container short"><canvas id="indicatorChart"></canvas></div></div>
-<div class="chart-card country-details"><p class="eyebrow">COUNTRY INSIGHT</p><h2 id="countryTitle">Select a country on the map</h2><p id="countryDescription">Click a country to see its value, year and indicator description.</p><div class="country-value" id="countryValue">—</div><div id="countryYear" class="country-year"></div></div>
-</div>
-<div class="chart-card"><div class="chart-head"><div><p class="eyebrow">DATA TABLE</p><h2>Country values</h2></div></div><div id="indicatorTable" class="data-table-wrap"></div><p class="chart-foot">Values are from the World Bank API. Missing values are not treated as zero. Data coverage and reporting dates may differ across indicators.</p></div>
-<div class="section-heading"><div><p class="eyebrow">GEOGRAPHICAL INTERPRETATION</p><h2>What to look for in the data</h2></div></div>
-<div class="feature-grid two">
-<article class="feature-card"><h3>Global distribution</h3><p>Identify countries with higher and lower values, regional clusters, gaps in data and unusual results. Compare more than one region before making a general statement.</p></article>
-<article class="feature-card"><h3>High and low values</h3><p>Use the country table and chart to identify the highest and lowest reported values for the selected year. Always name the year and unit when presenting a comparison.</p></article>
-<article class="feature-card"><h3>Anomalies and outliers</h3><p>Look for countries that differ from nearby countries or from the wider regional pattern. Treat an unusual value as a question to investigate, not proof of a cause.</p></article>
-<article class="feature-card"><h3>Indicator limitations</h3><p>Seat share does not measure political influence, local representation, candidate selection, policy outcomes or people's lived experiences. Missing data is not zero.</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">FACTORS TO INVESTIGATE</p><h2>Why might places differ?</h2></div></div>
-<div class="feature-grid three">
-<article class="feature-card"><h3>Social</h3><p>Education access, gender expectations, unpaid care work, discrimination and public attitudes towards women in leadership.</p></article>
-<article class="feature-card"><h3>Economic</h3><p>Income, financial resources for campaigns, employment opportunities, access to professional networks and economic independence.</p></article>
-<article class="feature-card"><h3>Political</h3><p>Electoral systems, party candidate selection, quota policies, political stability, laws and the strength of democratic institutions.</p></article>
-<article class="feature-card"><h3>Geographical &amp; historical</h3><p>Regional differences, histories of social movements, conflict, colonial legacies and uneven access to services and institutions.</p></article>
-<article class="feature-card"><h3>Environmental context</h3><p>Climate-related displacement, disasters and unequal access to resources can affect people's time, safety and ability to participate. These are indirect influences and need separate evidence.</p></article>
-<article class="feature-card"><h3>Read the pattern carefully</h3><p>These factors are possible explanations, not variables proved by this map. Use reliable contextual sources before linking them to a country's value.</p></article>
-</div>
-</section>
+        <div class="quote-strip">
+          <span class="quote-mark">“</span>
+          <p>Development is not only about economic growth. It is also about who gets the opportunity to shape the future.</p>
+        </div>
 
-<!-- CRITERION B -->
-<section class="page" id="criterion-b">
-<div class="page-intro"><p class="eyebrow">05 · INVESTIGATION DESIGN</p><h1>Criterion B</h1><p class="intro-text">Investigating patterns of gender inequality requires a focused question, a plan for collecting information, and critical consideration of sources and methods.</p></div>
-<div class="mini-visual"><img class="mini-visual-image" src="" data-commons-search="research planning notebook documents desk" alt="Planning reliable research begins with a clear question and evidence."><p>Planning reliable research begins with a clear question and evidence.</p></div>
-<div class="criterion-banner"><span class="criterion-letter">B</span><div><h2>Research &amp; planning</h2><p>Design a geographical investigation that can answer the research question using reliable, relevant evidence.</p></div></div>
-<div class="section-heading"><div><p class="eyebrow">RESEARCH QUESTION</p><h2>Focus &amp; scope</h2></div></div>
-<div class="question-card"><h3>To what extent does women's representation in national parliaments differ between countries, and how can geographical, social, economic and political factors help explain these differences?</h3><p>The investigation uses cross-country comparisons and a case study of India. It examines patterns while recognizing that an indicator cannot explain the full complexity of gender equality.</p></div>
-<div class="section-heading"><div><p class="eyebrow">METHOD</p><h2>Investigation plan</h2></div></div>
-<div class="method-table">
-<div class="method-row method-header"><span>Step</span><span>Planned method</span><span>Purpose</span></div>
-<div class="method-row"><span>01</span><span>Define indicator and scope</span><span>Clarify what is measured, the unit, and the limitations.</span></div>
-<div class="method-row"><span>02</span><span>Collect comparable country data</span><span>Use a consistent source and selected year(s).</span></div>
-<div class="method-row"><span>03</span><span>Map the spatial pattern</span><span>Identify clusters, contrasts and missing data.</span></div>
-<div class="method-row"><span>04</span><span>Compare selected countries</span><span>Explore differences and contextual factors.</span></div>
-<div class="method-row"><span>05</span><span>Investigate India</span><span>Connect national context, policies and social movements.</span></div>
-<div class="method-row"><span>06</span><span>Evaluate evidence</span><span>Consider reliability, bias, scale and causation limits.</span></div>
-<div class="method-row"><span>07</span><span>Draw conclusions</span><span>Answer the question using evidence, not assumptions.</span></div>
-</div>
-<div class="section-heading"><div><p class="eyebrow">DATA SOURCES</p><h2>Source evaluation</h2></div></div>
-<div class="feature-grid two">
-<article class="feature-card"><h3>World Bank</h3><p><strong>Strengths:</strong> internationally comparable indicators, documented series and downloadable/API-accessible data.</p><p><strong>Limitations:</strong> data may be missing, delayed or aggregated; the indicator alone cannot explain causes or quality of representation.</p></article>
-<article class="feature-card"><h3>UN &amp; official institutions</h3><p><strong>Strengths:</strong> reports, definitions, policy documents and international frameworks.</p><p><strong>Limitations:</strong> publication dates, definitions and institutional perspectives must be considered; claims need cross-checking.</p></article>
-<article class="feature-card"><h3>Research &amp; scholarly sources</h3><p><strong>Strengths:</strong> deeper analysis, methods, context and explanations of patterns.</p><p><strong>Limitations:</strong> studies may use different samples, time periods or interpretations.</p></article>
-<article class="feature-card"><h3>News &amp; advocacy</h3><p><strong>Strengths:</strong> recent events, lived experiences, campaigns and perspectives.</p><p><strong>Limitations:</strong> editorial framing and advocacy objectives; corroborate statistical or factual claims.</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">WHY THIS QUESTION?</p><h2>Research question justification</h2></div></div>
-<div class="info-card"><p>This question is useful because it investigates a measurable difference between places and connects the pattern to geographical context. Comparing countries makes it possible to identify spatial variation, while the India case study adds a closer look at history, institutions and participation. The question is manageable because the main indicator has a consistent definition and can be compared across countries and years. It does not assume that one factor causes the differences.</p></div>
-<div class="section-heading"><div><p class="eyebrow">DATA COLLECTION</p><h2>Primary and secondary research</h2></div></div>
-<div class="feature-grid two">
-<article class="feature-card"><h3>Primary data plan</h3><p>Use a short, anonymous class survey or structured interview questions about awareness of women's political representation and perceived barriers. Ask neutral questions, do not collect names or sensitive personal details, and explain that responses are for a school investigation. A small class sample represents only those participants, not the whole population.</p></article>
-<article class="feature-card"><h3>Secondary data plan</h3><p>Use World Bank country-year data for the main indicator and related development indicators. Use IPU, UN Women, official Indian government sources and scholarly research for definitions, policy context and possible explanations. Record the source, publication date, data year and limitations.</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">FOUR-WEEK ACTION PLAN</p><h2>How the investigation will be completed</h2></div></div>
-<div class="method-table">
-<div class="method-row method-header"><span>Week</span><span>Tasks</span><span>Evidence / outcome</span></div>
-<div class="method-row"><span>01</span><span>Confirm the research question and SOI connection; define the indicator and units; identify reliable sources; prepare neutral survey questions and an ethical approach.</span><span>Final question, indicator definition, source list and data-collection plan.</span></div>
-<div class="method-row"><span>02</span><span>Collect country and year data from the World Bank; gather IPU and UN context; conduct the small anonymous primary survey if approved; record missing values.</span><span>Organised dataset, survey summary and source notes.</span></div>
-<div class="method-row"><span>03</span><span>Create the choropleth map, trend graph, country comparison and data table; identify high and low values, clusters and anomalies; compare India with selected countries.</span><span>Maps, charts, tables and evidence-based pattern notes.</span></div>
-<div class="method-row"><span>04</span><span>Research explanations; evaluate sources using OPVL; write the conclusion and stakeholder analysis; prepare the speech/video; check citations, accuracy and website navigation.</span><span>Completed website, reflection, bibliography and presentation.</span></div>
-</div>
-<div class="section-heading"><div><p class="eyebrow">STATEMENT OF INQUIRY</p><h2>Connection to the SOI</h2></div></div>
-<div class="info-card"><p>Unequal access to opportunities and decision-making can shape quality of life and influence the sustainable development of communities. This investigation connects to the SOI by examining how access to political decision-making differs between countries and how institutions, resources and social conditions may influence participation.</p></div>
-<div class="section-heading"><div><p class="eyebrow">VARIABLES</p><h2>What is being compared?</h2></div></div>
-<div class="info-card"><p><strong>Main indicator:</strong> women in national parliaments, percentage of seats held by women.</p><p><strong>Comparison:</strong> country and year.</p><p><strong>Contextual factors to investigate:</strong> electoral systems, quotas, political institutions, education, economic opportunities, social expectations, historical movements and policies.</p><p><strong>Methodological caution:</strong> these contextual factors are not all measured in the same dataset. They should be supported with separate sources, and correlation should not be presented as causation.</p></div>
-</section>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE CENTRAL IDEA</p>
+            <h2>What is this investigation about?</h2>
+          </div>
+          <p class="section-note">Exploring the relationship between gender equality and sustainable development.</p>
+        </div>
 
-<!-- CRITERION C -->
-<section class="page" id="criterion-c">
-<div class="page-intro"><p class="eyebrow">06 · AWARENESS &amp; ACTION</p><h1>Criterion C</h1><p class="intro-text">A presentation that explains the issue, connects it to evidence and encourages practical action.</p></div>
-<div class="mini-visual"><img class="mini-visual-image" src="" data-commons-search="women public speaking community meeting microphone" alt="Public awareness can encourage participation and discussion."><p>Public awareness can encourage participation and discussion.</p></div>
-<div class="criterion-banner"><span class="criterion-letter">C</span><div><h2>Awareness speech</h2><p>Explain why women's political representation matters and what can be done to support fair participation.</p></div></div>
-<div class="section-heading"><div><p class="eyebrow">PRESENTATION STRUCTURE</p><h2>What the speech needs to cover</h2></div></div>
-<div class="analysis-steps">
-<div class="analysis-step"><span>01</span><div><h3>Title and introduction</h3><p>Introduce the title, explain what gender inequality means and state why women's representation in decision-making matters.</p></div></div>
-<div class="analysis-step"><span>02</span><div><h3>Explain the global issue</h3><p>Use the map or graph to show that representation differs between countries. Mention verified examples and explain that the indicator measures seats, not every form of equality.</p></div></div>
-<div class="analysis-step"><span>03</span><div><h3>Immediate actions</h3><p>Encourage people to learn about representation, listen to different perspectives, challenge unfair assumptions respectfully and support equal opportunities in school and community activities.</p></div></div>
-<div class="analysis-step"><span>04</span><div><h3>Long-term solutions</h3><p>Discuss fair political processes, education and leadership opportunities, transparent institutions, safety, accountability and effective implementation of policies.</p></div></div>
-<div class="analysis-step"><span>05</span><div><h3>Conclusion</h3><p>Return to the research question and explain why inclusive decision-making is part of sustainable development.</p></div></div>
-</div>
-<div class="section-heading"><div><p class="eyebrow">SPEECH DRAFT</p><h2>Beyond the Divide: whose voices are heard?</h2></div></div>
-<div class="speech-card">
-<p>Good morning. My presentation is called “Beyond the Divide: whose voices are heard?” My investigation looks at gender inequality through women's representation in national parliaments. This matters because parliaments make decisions about laws, education, healthcare, employment and the future of communities.</p>
-<p>When I compared countries, I found that women's representation is not the same everywhere. The map and charts on this website help show those differences across places and over time. They also remind us to look carefully at the year, the unit and countries where data is missing. A percentage can show how many parliamentary seats are held by women, but it cannot tell us everything about their influence or the experiences of people outside parliament.</p>
-<p>There are several possible factors behind these differences. Education, social expectations, unpaid care responsibilities and discrimination can affect opportunities. Economic resources and access to networks can influence who is able to campaign. Political systems, party decisions, quota policies and laws can also shape representation. These are possible explanations that need evidence; one statistic cannot prove a cause.</p>
-<p>There are actions we can take now. We can learn about who represents our communities, listen to different experiences, challenge unfair assumptions respectfully and support equal opportunities in schools and community groups. Over the longer term, governments and institutions can strengthen fair political processes, expand education and leadership opportunities, improve safety, and make sure representation policies are properly implemented and monitored.</p>
-<p>My conclusion is that development should not only be measured by economic progress. It should also include fairness, participation and whose voices are included in decisions. Looking beyond the numbers helps us understand both the patterns and the people behind them. Thank you.</p>
-</div>
-<div class="section-heading"><div><p class="eyebrow">YOUR PRESENTATION</p><h2>Speech video</h2></div></div>
-<div class="chart-card"><video class="speech-video" controls preload="metadata" playsinline><source src="speech-presentation.mp4" type="video/mp4">Your browser does not support this video. Add your recorded presentation as speech-presentation.mp4 in the same GitHub repository as index.html.</video><p class="chart-foot">To display your recording, upload your own video to the repository and name it exactly speech-presentation.mp4.</p></div>
-<div class="section-heading"><div><p class="eyebrow">GEOGRAPHICAL TOOLS</p><h2>How the data is interpreted</h2></div></div>
-<div class="feature-grid two">
-<article class="feature-card"><h3>Choropleth map</h3><p>Shows spatial variation by shading countries according to indicator values. A map helps identify regional patterns, contrasts and gaps.</p></article>
-<article class="feature-card"><h3>Comparative chart</h3><p>Shows country values or changes over time. It helps make differences visible and supports evidence-based descriptions.</p></article>
-<article class="feature-card"><h3>Trend line</h3><p>Shows change over time in a selected series. It can help distinguish long-term patterns from year-to-year variation.</p></article>
-<article class="feature-card"><h3>Data table</h3><p>Provides exact values for checking, ranking, calculating differences and supporting written analysis.</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">ANALYSIS FRAMEWORK</p><h2>Describe · Compare · Explain</h2></div></div>
-<div class="analysis-steps">
-<div class="analysis-step"><span>01</span><div><h3>Describe the pattern</h3><p>Identify the overall distribution, range, clusters, outliers and missing data. Use specific geographical language.</p></div></div>
-<div class="analysis-step"><span>02</span><div><h3>Compare places</h3><p>Use values and units. Compare selected countries, regions or years rather than relying on vague statements.</p></div></div>
-<div class="analysis-step"><span>03</span><div><h3>Interpret</h3><p>Suggest plausible contextual explanations supported by separate evidence. Avoid claiming that one factor directly caused a pattern without appropriate evidence.</p></div></div>
-<div class="analysis-step"><span>04</span><div><h3>Evaluate the pattern</h3><p>Consider data coverage, scale, indicator limitations, country differences and what the data cannot show.</p></div></div>
-</div>
-<div class="section-heading"><div><p class="eyebrow">EVIDENCE-BASED WRITING</p><h2>Analysis sentence guide</h2></div></div>
-<div class="info-card"><p>“The map/chart indicates that ____. Country/region ____ has a value of ____, compared with ____ at ____. This suggests a spatial/time-based difference in ____. A possible explanation is ____, supported by ____. However, the indicator does not measure ____, so the pattern cannot establish ____.”</p><p class="chart-foot">Use the guide to structure your own analysis with verified values and sources.</p></div>
-</section>
+        <div class="question-card">
+          <span class="card-index">STATEMENT OF INQUIRY</span>
+          <h3>Unequal access to opportunities and decision-making can shape quality of life and influence the sustainable development of communities.</h3>
+          <p>This investigation explores how women's political representation differs between countries and why these differences matter.</p>
+        </div>
 
-<!-- CRITERION D -->
-<section class="page" id="criterion-d">
-<div class="page-intro"><p class="eyebrow">07 · CONCLUSION &amp; REFLECTION</p><h1>Criterion D</h1><p class="intro-text">Evaluate the investigation, reflect on the indicator's usefulness and consider possible responses to inequalities in participation.</p></div>
-<div class="mini-visual"><img class="mini-visual-image" src="" data-commons-search="women community leaders meeting discussion" alt="Change involves institutions, organisations and communities."><p>Change involves institutions, organisations and communities.</p></div>
-<div class="criterion-banner"><span class="criterion-letter">D</span><div><h2>Evaluation &amp; impact</h2><p>Conclusions should respond directly to the question, recognize limits and consider evidence-informed action.</p></div></div>
-<div class="section-heading"><div><p class="eyebrow">CONCLUSION</p><h2>Answer the research question</h2></div></div>
-<div class="question-card"><h3>How different is representation—and what may help explain the differences?</h3><p>Use the completed map, country comparisons and research to establish the extent of differences. Identify patterns supported by data and discuss explanations supported by contextual evidence. Avoid generalizing from a few countries.</p></div>
-<div class="section-heading"><div><p class="eyebrow">EVALUATION</p><h2>Strengths &amp; limitations</h2></div></div>
-<div class="feature-grid two">
-<article class="feature-card"><h3>Strengths</h3><ul><li>Uses a defined, measurable indicator.</li><li>Supports cross-country comparisons.</li><li>Combines map, chart and table views.</li><li>Connects quantitative data with contextual research.</li></ul></article>
-<article class="feature-card"><h3>Limitations</h3><ul><li>National averages can hide subnational differences.</li><li>Data availability and reporting dates may vary.</li><li>Seat share does not capture influence or power fully.</li><li>Contextual relationships are complex and cannot be established by the indicator alone.</li></ul></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">STAKEHOLDER ANALYSIS</p><h2>Who can influence change?</h2></div></div>
-<div class="feature-grid two">
-<article class="feature-card"><h3>National governments</h3><p>Can create laws, fund education and public services, support fair electoral systems and monitor representation policies. Their decisions affect political inclusion and access to resources.</p></article>
-<article class="feature-card"><h3>NGOs and community groups</h3><p>Can raise awareness, support leadership training, document barriers and represent community concerns. Their work can strengthen social participation and accountability.</p></article>
-<article class="feature-card"><h3>United Nations and World Bank</h3><p>Can publish comparable data, set development goals, support research and provide technical assistance. Their indicators help track progress but do not replace local knowledge.</p></article>
-<article class="feature-card"><h3>Schools and universities</h3><p>Can provide equal learning opportunities, teach civic participation and support leadership skills. Education can influence long-term social and economic opportunities.</p></article>
-<article class="feature-card"><h3>Businesses and employers</h3><p>Can support fair employment, leadership pathways, family-friendly policies and equal access to professional networks. Economic independence can affect participation.</p></article>
-<article class="feature-card"><h3>Health and public-service providers</h3><p>Can improve access to essential services and information, reducing some barriers that limit people's time, safety and ability to participate in public life.</p></article>
-<article class="feature-card"><h3>Communities and individuals</h3><p>Can challenge unfair expectations, listen to different experiences, participate in civic life and hold institutions accountable. Local action can influence social attitudes.</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">DEVELOPMENT IMPACT</p><h2>Social, economic and political dimensions</h2></div></div>
-<div class="feature-grid three">
-<article class="feature-card"><h3>Social development</h3><p>Fair participation can help institutions hear a wider range of experiences. Education, safety and reduced discrimination can support inclusion and social trust.</p></article>
-<article class="feature-card"><h3>Economic development</h3><p>Access to education, employment and resources can strengthen people's choices and opportunities. Inclusive decision-making may improve attention to different economic needs.</p></article>
-<article class="feature-card"><h3>Political development</h3><p>Representation, transparent institutions and accountability can strengthen democratic participation. The number of seats alone does not prove that every representative has equal influence.</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">POSSIBLE RESPONSES</p><h2>Supporting meaningful participation</h2></div></div>
-<div class="timeline">
-<div class="timeline-item"><span class="timeline-date">INSTITUTIONS</span><div><h3>Inclusive political systems</h3><p>Transparent candidate selection, fair participation rules, appropriate institutional support and meaningful implementation of representation policies.</p></div></div>
-<div class="timeline-item"><span class="timeline-date">ACCESS</span><div><h3>Education &amp; opportunities</h3><p>Expand access to education, leadership development, information, networks and resources that help people participate.</p></div></div>
-<div class="timeline-item"><span class="timeline-date">SAFETY</span><div><h3>Reduce barriers to public participation</h3><p>Address discrimination, harassment, intimidation and barriers to safely participating in political and civic life.</p></div></div>
-<div class="timeline-item"><span class="timeline-date">ACCOUNTABILITY</span><div><h3>Monitor progress</h3><p>Collect reliable data, evaluate policies, report progress transparently and include communities in decision-making.</p></div></div>
-</div>
-<div class="section-heading"><div><p class="eyebrow">REFLECTION</p><h2>What does the indicator leave out?</h2></div></div>
-<div class="info-card"><p>The percentage of parliamentary seats held by women measures representation, not the full experience of gender equality. It does not directly show political influence, representation of diverse identities, local participation, barriers to candidacy, policy outcomes or lived experiences. A stronger investigation combines the indicator with context, other data and carefully evaluated sources.</p></div>
-</section>
+        <div class="two-col">
+          <article class="info-card">
+            <p class="eyebrow">KEY CONCEPT</p>
+            <h3>Development</h3>
+            <p>Development includes improvements in people's quality of life, opportunities, rights and ability to participate in society.</p>
+          </article>
+          <article class="info-card">
+            <p class="eyebrow">GLOBAL CONTEXT</p>
+            <h3>Fairness and development</h3>
+            <p>Gender equality connects to equal rights, access to opportunities and the ability to influence decisions that affect communities.</p>
+          </article>
+        </div>
 
-<!-- SOURCES -->
-<section class="page" id="sources">
-<div class="page-intro"><p class="eyebrow">08 · REFERENCES</p><h1>Sources</h1><p class="intro-text">A research bibliography for the investigation. Use source details and data dates when citing individual claims in the final report.</p></div>
-<div class="mini-visual"><img class="mini-visual-image" src="" data-commons-search="research library books documents archive" alt="Reliable sources help check claims and understand context."><p>Reliable sources help check claims and understand context.</p></div>
-<div class="sources-list">
-<article class="source-item"><span class="source-number">01</span><div><h3>World Bank — Women in Parliament</h3><p>Indicator SG.GEN.PARL.ZS: proportion of seats held by women in national parliaments.</p><a href="https://data.worldbank.org/indicator/SG.GEN.PARL.ZS" target="_blank" rel="noopener">World Bank indicator ↗</a><a href="https://api.worldbank.org/v2/country/all/indicator/SG.GEN.PARL.ZS?format=json&amp;per_page=2000" target="_blank" rel="noopener">API data ↗</a></div></article>
-<article class="source-item"><span class="source-number">02</span><div><h3>World Bank — Adolescent fertility rate</h3><p>Indicator SP.ADO.TFRT: births per 1,000 women ages 15–19.</p><a href="https://data.worldbank.org/indicator/SP.ADO.TFRT" target="_blank" rel="noopener">Indicator page ↗</a></div></article>
-<article class="source-item"><span class="source-number">03</span><div><h3>World Bank — Maternal mortality ratio</h3><p>Indicator SH.STA.MMRT: maternal deaths per 100,000 live births.</p><a href="https://data.worldbank.org/indicator/SH.STA.MMRT" target="_blank" rel="noopener">Indicator page ↗</a></div></article>
-<article class="source-item"><span class="source-number">04</span><div><h3>United Nations — Sustainable Development Goal 5</h3><p>Goal 5: achieve gender equality and empower all women and girls.</p><a href="https://sdgs.un.org/goals/goal5" target="_blank" rel="noopener">Goal 5 ↗</a></div></article>
-<article class="source-item"><span class="source-number">05</span><div><h3>UN Women</h3><p>Global resources on women's political participation, gender equality and women's leadership.</p><a href="https://www.unwomen.org/en" target="_blank" rel="noopener">UN Women ↗</a></div></article>
-<article class="source-item"><span class="source-number">06</span><div><h3>Inter-Parliamentary Union (IPU)</h3><p>Data and research on women in national parliaments and political representation.</p><a href="https://www.ipu.org/" target="_blank" rel="noopener">IPU ↗</a><a href="https://data.ipu.org/women-ranking/" target="_blank" rel="noopener">Women in parliament data ↗</a></div></article>
-<article class="source-item"><span class="source-number">07</span><div><h3>Government of India — Constitution (106th Amendment) Act, 2023</h3><p>Official legislative text and constitutional framework concerning reservation for women in legislative bodies.</p><a href="https://legislative.gov.in/" target="_blank" rel="noopener">Legislative Department ↗</a></div></article>
-<article class="source-item"><span class="source-number">08</span><div><h3>National and scholarly sources for the India case study</h3><p>Additional sources should be added for the leaders' biographies, local-government reservation, policy context, historical events and analysis. Verify each claim against reliable sources before final submission.</p></div></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">SOURCE EVALUATION</p><h2>OPVL: Origin, Purpose, Value &amp; Limitation</h2></div></div>
-<div class="feature-grid two">
-<article class="feature-card"><h3>World Bank indicator dataset</h3><p><strong>Origin:</strong> World Bank development database. <strong>Purpose:</strong> provide comparable development statistics. <strong>Value:</strong> standardised definitions and country-year data support mapping and comparison. <strong>Limitation:</strong> values may be missing or revised, and the indicator does not explain why representation differs.</p></article>
-<article class="feature-card"><h3>Inter-Parliamentary Union</h3><p><strong>Origin:</strong> international organisation of parliaments. <strong>Purpose:</strong> collect and share parliamentary information. <strong>Value:</strong> specialised information about women's representation. <strong>Limitation:</strong> rankings and reporting dates need to be checked against the year and definition used.</p></article>
-<article class="feature-card"><h3>UN Women / United Nations</h3><p><strong>Origin:</strong> United Nations organisations. <strong>Purpose:</strong> support gender equality and report progress. <strong>Value:</strong> policy context and global development framing. <strong>Limitation:</strong> reports may focus on particular priorities and should be compared with other evidence.</p></article>
-<article class="feature-card"><h3>Government and scholarly sources</h3><p><strong>Origin:</strong> official legislation, institutions or academic research. <strong>Purpose:</strong> explain policies, events and findings. <strong>Value:</strong> useful detail and context. <strong>Limitation:</strong> check publication date, methods, perspective and whether the source directly supports the claim.</p></article>
-</div>
-<div class="section-heading"><div><p class="eyebrow">REFLECTION</p><h2>Questions to answer after the investigation</h2></div></div>
-<div class="info-card"><ol>
-<li>How effectively did the data and geographical tools answer the research question?</li>
-<li>Which finding was most significant, and what evidence supports it?</li>
-<li>What were the main limitations of the data, map, survey or other methods?</li>
-<li>How did comparing India with other countries change or deepen my understanding?</li>
-<li>What would I improve if I repeated the investigation?</li>
-<li>How did my research connect to the Statement of Inquiry and sustainable development?</li>
-</ol></div>
-<div class="citation-note"><h3>Suggested citation format</h3><p>Organization. (Year or n.d.). <em>Title of dataset, report or page.</em> URL. Accessed [date].</p><p>For data charts, record the indicator name, indicator code, year(s), date accessed and the source URL.</p></div>
-</section>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE INVESTIGATION</p>
+            <h2>Three connected indicators</h2>
+          </div>
+        </div>
 
-<!-- ABOUT ME -->
-<section class="page" id="about">
-<div class="page-intro"><p class="eyebrow">09 · THE RESEARCHER</p><h1>About me</h1><p class="intro-text">The person behind Beyond the Divide.</p></div>
-<div class="about-layout">
-<div class="about-photo-wrap"><img id="aboutPhoto" src="IMG_4687.jpeg" alt="Nakshatra Veernala"><div class="about-photo-note">RESEARCH · CURIOSITY · PERSPECTIVE</div></div>
-<div class="about-copy"><p class="eyebrow">NAKSHATRA VEERNALA</p><h2>Looking beyond<br>the numbers.</h2><p>This project explores how gender inequality can be understood through geography—not only as an issue within individual societies, but also as a pattern shaped by place, institutions, history and access to opportunity.</p><p>Through Beyond the Divide, I wanted to investigate differences in women's representation, explore what the data reveals, and question what statistics alone cannot explain. Looking at India alongside global comparisons helped connect a measurable indicator with the people, movements and decisions behind it.</p><p class="about-signature">Nakshatra</p></div>
-</div>
-<div class="section-heading"><div><p class="eyebrow">PRESENTATION MESSAGE</p><h2>My message</h2></div></div>
-<div class="speech-card"><p>“Beyond the Divide is about looking past a statistic and asking what it actually represents. Women's representation in parliament is one way to explore how opportunities and decision-making differ across countries. Through this investigation, I examined patterns, compared places, and explored factors that may help explain those differences. I also learned that data has limits: a number cannot fully represent people's experiences or the influence they have. I hope this project encourages us to think about development as not only economic progress, but also fairness, participation and whose voices are included in decisions that affect communities.”</p></div>
-<div class="about-footer"><span>BEYOND THE DIVIDE</span><span>GEOGRAPHY · DEVELOPMENT · EQUITY</span></div>
-</section>
+        <div class="feature-grid three">
+          <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h3>Political representation</h3>
+            <p>Women in national parliaments, measured as a percentage of parliamentary seats.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h3>Adolescent fertility</h3>
+            <p>Births per 1,000 women aged 15–19, connected to education and health opportunities.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h3>Maternal mortality</h3>
+            <p>Maternal deaths per 100,000 live births, reflecting important differences in healthcare.</p>
+          </article>
+        </div>
 
-</div>
-<footer class="footer"><span>BEYOND THE DIVIDE</span><span>GENDER · GEOGRAPHY · DEVELOPMENT</span></footer>
-</main>
+        <div class="callout-banner">
+          <div>
+            <p class="eyebrow">THE RESEARCH QUESTION</p>
+            <h2>Why does representation differ?</h2>
+            <p>To what extent does women's representation in national parliaments differ between countries, and how can geographical, social, economic and political factors help explain these differences?</p>
+          </div>
+          <button class="primary-btn" data-goto="criterion-b">Read the investigation</button>
+        </div>
+      </section>
+
+      <!-- THE ISSUE -->
+      <section class="page" id="issue">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 01 · UNDERSTANDING THE ISSUE</p>
+          <h1>The Issue</h1>
+          <p class="intro-text">Gender inequality affects people's access to opportunities, resources, education and decision-making. Political representation is one way to examine this issue.</p>
+        </div>
+
+        <div class="image-feature">
+          <img src=""
+            data-commons-search="women participating public meeting community women leaders"
+            alt="Women participating in a public community meeting">
+          <div class="image-feature-caption">Participation and representation are important parts of an inclusive society.</div>
+        </div>
+
+        <div class="split-story">
+          <div>
+            <p class="eyebrow">WHAT IS GENDER INEQUALITY?</p>
+            <h3>When opportunities are not equally available</h3>
+            <p>Gender inequality occurs when people experience unequal treatment or opportunities because of their gender. It can affect education, employment, healthcare, safety and political participation.</p>
+            <p>These inequalities can overlap. For example, a woman living in a rural area with limited access to education or transport may face additional barriers to participating in politics.</p>
+          </div>
+          <aside class="stat-panel">
+            <span class="stat-label">GLOBAL DEVELOPMENT GOAL</span>
+            <div class="stat-large">SDG <em>05</em></div>
+            <h3>Gender Equality</h3>
+            <p>The United Nations Sustainable Development Goal 5 aims to achieve gender equality and empower all women and girls.</p>
+            <a href="https://sdgs.un.org/goals/goal5" target="_blank" rel="noopener">Explore SDG 5 ↗</a>
+          </aside>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHY IT MATTERS</p>
+            <h2>How inequality affects development</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid two">
+          <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h3>Education</h3>
+            <p>Unequal access to education can limit future employment, independence and participation in public life.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h3>Economic opportunity</h3>
+            <p>Differences in employment, pay and access to resources can affect household income and economic independence.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h3>Healthcare</h3>
+            <p>Access to quality healthcare, maternal services and information can vary between places and communities.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">04</span>
+            <h3>Political participation</h3>
+            <p>When women are underrepresented, their experiences and priorities may receive less attention in decision-making.</p>
+          </article>
+        </div>
+
+        <div class="mini-visual">
+          <img src=""
+            data-commons-search="women voting election ballot box"
+            alt="Women participating in an election">
+          <p>Equal participation helps make decision-making more inclusive.</p>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">IMPORTANT DISTINCTION</p>
+            <h2>Representation is not the whole story</h2>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <h3>A higher percentage of women in parliament does not automatically mean that every woman has equal opportunities.</h3>
+          <p>Political representation is one indicator. It should be considered alongside education, healthcare, economic conditions, social expectations and the influence representatives have in practice.</p>
+        </div>
+      </section>
+
+      <!-- INDIA -->
+      <section class="page" id="india">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 02 · A COUNTRY PERSPECTIVE</p>
+          <h1>India</h1>
+          <p class="intro-text">India provides an important example of women's contributions to education, social reform, public participation and environmental movements.</p>
+        </div>
+
+        <div class="country-banner">
+          <img src=""
+            data-commons-search="Parliament House New Delhi India Sansad Bhavan"
+            alt="Parliament building in New Delhi">
+          <div class="country-banner-text">
+            <span>COUNTRY CASE STUDY</span>
+            <h2>Women's participation in India</h2>
+          </div>
+        </div>
+
+        <div class="split-story">
+          <div>
+            <p class="eyebrow">THE INDIAN CONTEXT</p>
+            <h3>Progress and continuing challenges</h3>
+            <p>Women in India have contributed to education, public leadership, activism and political change. However, participation is not equal in every community or at every level of decision-making.</p>
+            <p>Social expectations, economic differences, access to education, safety and political opportunities can influence participation.</p>
+          </div>
+          <aside class="info-card muted-card">
+            <p class="eyebrow">A USEFUL CONNECTION</p>
+            <h3>Local experiences matter</h3>
+            <p>National statistics can show broad patterns, but they do not explain every difference between states, cities, villages and communities.</p>
+          </aside>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WOMEN WHO MADE A DIFFERENCE</p>
+            <h2>Three influential Indian women</h2>
+          </div>
+          <p class="section-note">Their work connects to education, social justice and public participation.</p>
+        </div>
+
+        <div class="leader-grid">
+          <article class="leader-card">
+            <img src=""
+              data-commons-search="Savitribai Phule portrait photograph"
+              alt="Portrait of Savitribai Phule">
+            <div class="leader-content">
+              <span class="leader-era">EDUCATION · SOCIAL REFORM</span>
+              <h3>Savitribai Phule</h3>
+              <p>Savitribai Phule was a pioneer of girls' education in India. Alongside Jyotirao Phule, she helped establish a school for girls in Pune in 1848 and challenged social barriers that prevented girls from learning.</p>
+              <p class="leader-connection"><strong>Connection:</strong> Her work shows how access to education can challenge inequality and create opportunities.</p>
+            </div>
+          </article>
+
+          <article class="leader-card">
+            <img src=""
+              data-commons-search="Aruna Roy Indian activist portrait"
+              alt="Portrait of Aruna Roy">
+            <div class="leader-content">
+              <span class="leader-era">TRANSPARENCY · RIGHTS</span>
+              <h3>Aruna Roy</h3>
+              <p>Aruna Roy is an Indian social activist associated with the Mazdoor Kisan Shakti Sangathan. Her work helped strengthen demands for transparency and contributed to the movement for the Right to Information Act.</p>
+              <p class="leader-connection"><strong>Connection:</strong> Her work demonstrates how citizens can participate in public accountability and decision-making.</p>
+            </div>
+          </article>
+
+          <article class="leader-card">
+            <img src=""
+              data-commons-search="Medha Patkar Indian activist portrait"
+              alt="Portrait of Medha Patkar">
+            <div class="leader-content">
+              <span class="leader-era">ENVIRONMENT · SOCIAL JUSTICE</span>
+              <h3>Medha Patkar</h3>
+              <p>Medha Patkar is an Indian social activist known for her involvement in the Narmada Bachao Andolan. The movement raised concerns about displacement, livelihoods and the effects of large development projects.</p>
+              <p class="leader-connection"><strong>Connection:</strong> Her work highlights the importance of including affected communities in development decisions.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE BIGGER PICTURE</p>
+            <h2>What can India's experience teach us?</h2>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <h3>Development becomes more inclusive when people affected by decisions can participate in shaping them.</h3>
+          <p>These examples show that gender equality is connected not only to political seats, but also to education, rights, transparency and the ability of communities to influence development.</p>
+        </div>
+      </section>
+
+      <!-- TRENDS -->
+      <section class="page" id="trends">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 03 · DATA AND CHANGE OVER TIME</p>
+          <h1>Trends</h1>
+          <p class="intro-text">Explore how women's representation in national parliaments has changed over time and compare the available data between countries.</p>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow">GLOBAL TREND</p>
+              <h2>Women in national parliaments</h2>
+            </div>
+            <span class="chart-source">Source: World Bank</span>
+          </div>
+
+          <div class="chart-controls">
+            <label for="trendStart">From</label>
+            <select id="trendStart"></select>
+            <label for="trendEnd">To</label>
+            <select id="trendEnd"></select>
+            <button class="small-btn" id="trendLoad">Update chart</button>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+          </div>
+
+          <p class="chart-foot">This chart uses the World Bank's published world aggregate. It is not a simple average of individual country values.</p>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow">COUNTRY COMPARISON</p>
+              <h2>How do countries differ?</h2>
+            </div>
+            <span class="chart-source">Women in parliament (%)</span>
+          </div>
+
+          <div class="chart-controls">
+            <label for="compareYear">Data up to</label>
+            <select id="compareYear"></select>
+            <button class="small-btn" id="compareLoad">Compare countries</button>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="compareChart"></canvas>
+          </div>
+
+          <div class="data-table-wrap" id="compareTable">
+            <p class="chart-foot">Select a year to load the comparison.</p>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">INTERPRETING THE DATA</p>
+            <h2>What patterns should we look for?</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid three">
+          <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h3>Change over time</h3>
+            <p>Look for periods when representation increases, decreases or stays similar.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h3>Differences between countries</h3>
+            <p>Compare countries and consider how political systems and social conditions may differ.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h3>Unexpected patterns</h3>
+            <p>Look for countries whose results do not fit a simple explanation. These may reveal other factors.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DEVELOPMENT INDICATOR -->
+      <section class="page" id="indicator">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 04 · GEOGRAPHICAL DATA</p>
+          <h1>Development Indicator</h1>
+          <p class="intro-text">Use the interactive map to explore how development indicators vary geographically. Select an indicator and year to examine the available country data.</p>
+        </div>
+
+        <div class="indicator-definition">
+          <div>
+            <span class="indicator-code">WORLD BANK INDICATOR</span>
+            <h2 id="indicatorHeading">Women in national parliaments (%)</h2>
+            <p id="indicatorDescription">Percentage of parliamentary seats held by women.</p>
+          </div>
+          <div class="indicator-value">DATA</div>
+        </div>
+
+        <div class="map-controls">
+          <div>
+            <label for="mapIndicator">Select indicator</label>
+            <select id="mapIndicator">
+              <option value="SG.GEN.PARL.ZS">Women in national parliaments (%)</option>
+              <option value="SP.ADO.TFRT">Adolescent fertility rate</option>
+              <option value="SH.STA.MMRT">Maternal mortality ratio</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mapYear">Select year</label>
+            <select id="mapYear"></select>
+          </div>
+
+          <button class="primary-btn" id="mapLoad">Update map</button>
+        </div>
+
+        <div class="map-card">
+          <div id="worldMap" role="application" aria-label="Interactive world map"></div>
+          <div id="mapLegend" class="map-legend">
+            <span>Lower</span>
+            <span class="legend-gradient"></span>
+            <span>Higher</span>
+            <span class="legend-no-data"><i></i> No data</span>
+          </div>
+          <p id="mapStatus" class="map-status">The map will load when you open this page.</p>
+        </div>
+
+        <div class="indicator-bottom">
+          <article class="info-card country-details">
+            <p class="eyebrow">COUNTRY INFORMATION</p>
+            <h2 id="countryTitle">Select a country</h2>
+            <p id="countryDescription">Click a country on the map to see its data.</p>
+            <div class="country-value" id="countryValue">—</div>
+            <p class="country-year" id="countryYear"></p>
+          </article>
+
+          <article class="info-card">
+            <p class="eyebrow">UNDERSTANDING THE INDICATOR</p>
+            <h3>What does the data show?</h3>
+            <p>Indicators help compare patterns between countries, but they do not explain every cause behind those patterns.</p>
+            <p>Some countries may not have data for every year. Missing values are shown as no data, not as zero.</p>
+          </article>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow">COUNTRY RANKING</p>
+              <h2>Ten highest available values</h2>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="indicatorChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <p class="eyebrow">DATA TABLE</p>
+              <h2>Highest and lowest values</h2>
+            </div>
+          </div>
+          <div class="data-table-wrap" id="indicatorTable">
+            <p class="chart-foot">Data will appear after the map loads.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CRITERION B -->
+      <section class="page" id="criterion-b">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 05 · INVESTIGATION</p>
+          <h1>Criterion B</h1>
+          <p class="intro-text">Planning and investigating the differences in women's political representation across countries.</p>
+        </div>
+
+        <div class="criterion-banner">
+          <span class="criterion-letter">B</span>
+          <div>
+            <h2>Investigating patterns and differences</h2>
+            <p>Research question · data collection · investigation plan</p>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RESEARCH QUESTION</p>
+            <h2>What am I investigating?</h2>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <h3>To what extent does women's representation in national parliaments differ between countries, and how can geographical, social, economic and political factors help explain these differences?</h3>
+          <p>This question allows me to compare countries, identify patterns and investigate reasons behind differences in representation.</p>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHY THIS QUESTION?</p>
+            <h2>Justification</h2>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <p>I chose this question because political representation is an important part of gender equality. Comparing countries helps show that development is not the same everywhere. I can use numerical data to identify differences and secondary research to explore possible explanations. The question also connects to the Statement of Inquiry because access to decision-making can influence the development and quality of life of communities.</p>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DATA COLLECTION</p>
+            <h2>Primary and secondary research</h2>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <article class="info-card">
+            <h3>Primary research</h3>
+            <p>I can collect responses through a short questionnaire asking people about their understanding of women's representation and the importance of equal participation.</p>
+            <p>Responses should be voluntary, respectful and anonymous. The results can show opinions, but they cannot represent the views of every person.</p>
+          </article>
+          <article class="info-card">
+            <h3>Secondary research</h3>
+            <p>I will use World Bank indicators, United Nations information and reliable research about gender equality, political participation and development.</p>
+            <p>Using more than one source helps me compare information and understand the limits of individual datasets.</p>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FOUR-WEEK ACTION PLAN</p>
+            <h2>How I will complete the investigation</h2>
+          </div>
+        </div>
+
+        <div class="method-table">
+          <div class="method-row method-header">
+            <span>WEEK</span><span>ACTIVITY</span><span>EXPECTED OUTCOME</span>
+          </div>
+          <div class="method-row">
+            <strong>Week 1</strong>
+            <span>Define the research question, understand the indicators and collect reliable background information.</span>
+            <span>A clear research focus and source list.</span>
+          </div>
+          <div class="method-row">
+            <strong>Week 2</strong>
+            <span>Collect World Bank data and prepare the country comparisons, graphs and map.</span>
+            <span>Organised data that can be analysed.</span>
+          </div>
+          <div class="method-row">
+            <strong>Week 3</strong>
+            <span>Identify patterns, compare countries and research geographical, social, economic and political factors.</span>
+            <span>Evidence-based explanations and findings.</span>
+          </div>
+          <div class="method-row">
+            <strong>Week 4</strong>
+            <span>Complete the awareness speech, evaluate sources, reflect on the investigation and improve the website.</span>
+            <span>A completed investigation and presentation.</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ANALYSIS PLAN</p>
+            <h2>How will I interpret my findings?</h2>
+          </div>
+        </div>
+
+        <div class="analysis-steps">
+          <article class="analysis-step">
+            <span>01</span>
+            <div>
+              <h3>Identify patterns</h3>
+              <p>Look for differences between countries and changes over time.</p>
+            </div>
+          </article>
+          <article class="analysis-step">
+            <span>02</span>
+            <div>
+              <h3>Compare evidence</h3>
+              <p>Use indicators and country examples to support observations.</p>
+            </div>
+          </article>
+          <article class="analysis-step">
+            <span>03</span>
+            <div>
+              <h3>Explain possible factors</h3>
+              <p>Consider education, income, political systems, laws, social expectations and access to healthcare.</p>
+            </div>
+          </article>
+          <article class="analysis-step">
+            <span>04</span>
+            <div>
+              <h3>Evaluate limitations</h3>
+              <p>Consider missing data, different reporting years and the fact that correlation does not prove causation.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CRITERION C -->
+      <section class="page" id="criterion-c">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 06 · TAKING ACTION</p>
+          <h1>Criterion C</h1>
+          <p class="intro-text">Communicating the importance of gender equality and encouraging people to take meaningful action.</p>
+        </div>
+
+        <div class="criterion-banner">
+          <span class="criterion-letter">C</span>
+          <div>
+            <h2>Communicating an awareness message</h2>
+            <p>Speech · awareness · possible solutions</p>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AWARENESS SPEECH</p>
+            <h2>Beyond equal numbers</h2>
+          </div>
+        </div>
+
+        <div class="speech-card">
+          <p>Gender equality is not only about giving everyone the same opportunities on paper. It is about making sure that people can actually access those opportunities.</p>
+          <p>Across the world, women contribute to education, healthcare, politics, science, business and communities. However, barriers such as discrimination, unequal access to education, economic differences and social expectations can limit their participation.</p>
+          <p>One important way to understand this issue is by looking at women's representation in national parliaments. When women have opportunities to participate in decision-making, a wider range of experiences and perspectives can be included.</p>
+          <p>Governments can support equality by improving access to education, protecting equal rights and creating fair opportunities for political participation. Schools can teach students about equality, while communities can challenge stereotypes and encourage everyone's participation.</p>
+          <p>Change does not happen through one action alone. It requires long-term effort from governments, organisations, schools and individuals. Gender equality benefits communities because development should include everyone.</p>
+          <p><strong>Equality should not depend on where someone is born or what opportunities they are given. Everyone deserves the chance to contribute.</strong></p>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PRESENTATION</p>
+            <h2>My awareness speech video</h2>
+          </div>
+        </div>
+
+        <video class="speech-video" controls preload="metadata">
+          <source src="speech-presentation.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+        <p class="chart-foot">Add your video as speech-presentation.mp4 in the same GitHub repository as this website.</p>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">POSSIBLE ACTIONS</p>
+            <h2>What can different groups do?</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid three">
+          <article class="feature-card">
+            <span class="feature-number">01</span>
+            <h3>Governments</h3>
+            <p>Protect equal rights, improve access to education and support fair political participation.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02</span>
+            <h3>Schools</h3>
+            <p>Teach students about equality, challenge stereotypes and encourage leadership opportunities.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03</span>
+            <h3>Individuals</h3>
+            <p>Listen to different experiences, challenge unfair treatment and support equal opportunities.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CRITERION D -->
+      <section class="page" id="criterion-d">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 07 · EVALUATION</p>
+          <h1>Criterion D</h1>
+          <p class="intro-text">Evaluating how different stakeholders can influence gender equality and sustainable development.</p>
+        </div>
+
+        <div class="criterion-banner">
+          <span class="criterion-letter">D</span>
+          <div>
+            <h2>Thinking critically about development</h2>
+            <p>Stakeholders · impact · solutions · evaluation</p>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHO CAN MAKE A DIFFERENCE?</p>
+            <h2>Key stakeholders</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid two">
+          <article class="feature-card">
+            <h3>Governments</h3>
+            <p>Governments can create laws, fund education and healthcare, protect rights and support women's political participation.</p>
+          </article>
+          <article class="feature-card">
+            <h3>United Nations</h3>
+            <p>UN organisations support international goals, research and programmes that encourage gender equality.</p>
+          </article>
+          <article class="feature-card">
+            <h3>NGOs and community groups</h3>
+            <p>These groups can raise awareness, support local communities and help people access services and information.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Schools and families</h3>
+            <p>Education and attitudes at home and school can influence expectations, confidence and opportunities.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Businesses</h3>
+            <p>Businesses can support fair recruitment, equal pay policies, safe workplaces and leadership opportunities.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Healthcare providers</h3>
+            <p>Healthcare providers can improve access to maternal care, reproductive health information and quality services.</p>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FOUR DIMENSIONS</p>
+            <h2>How development is affected</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid two">
+          <article class="feature-card">
+            <span class="feature-number">01 · SOCIAL</span>
+            <h3>Social development</h3>
+            <p>Greater equality can improve access to education, healthcare and participation in communities. It can also challenge stereotypes and unfair expectations.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02 · ECONOMIC</span>
+            <h3>Economic development</h3>
+            <p>When women can access education, employment and leadership opportunities, they can contribute more fully to economic activity.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">03 · POLITICAL</span>
+            <h3>Political development</h3>
+            <p>Fair political participation can make decision-making more inclusive and allow a wider range of experiences to be considered.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">04 · ENVIRONMENTAL</span>
+            <h3>Environmental development</h3>
+            <p>Including women in environmental decisions can help ensure that policies consider the needs and experiences of different communities.</p>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EVALUATING SOLUTIONS</p>
+            <h2>Why one solution is not enough</h2>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <h3>Improving women's representation requires more than increasing the number of seats.</h3>
+          <p>Long-term progress also depends on education, fair laws, economic opportunity, safety, healthcare and whether representatives can genuinely influence decisions. Different countries may need different approaches because their challenges are not identical.</p>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OVERALL JUDGEMENT</p>
+            <h2>What does sustainable progress look like?</h2>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <p>Sustainable progress means creating conditions in which women can participate meaningfully in society over time. Governments, communities, schools, businesses and individuals all have a role. The strongest approach combines laws and policies with changes in access, attitudes and opportunities.</p>
+        </div>
+      </section>
+
+      <!-- SOURCES -->
+      <section class="page" id="sources">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 08 · RESEARCH QUALITY</p>
+          <h1>Sources</h1>
+          <p class="intro-text">The information in this investigation should be checked against reliable sources. The following organisations provide data and background information.</p>
+        </div>
+
+        <div class="sources-list">
+          <article class="source-item">
+            <span class="source-number">01</span>
+            <div>
+              <h3>World Bank – World Development Indicators</h3>
+              <p>Country-level data for women's representation in national parliaments, adolescent fertility and maternal mortality.</p>
+              <a href="https://data.worldbank.org/" target="_blank" rel="noopener">Visit World Bank Data ↗</a>
+            </div>
+          </article>
+
+          <article class="source-item">
+            <span class="source-number">02</span>
+            <div>
+              <h3>United Nations – Sustainable Development Goal 5</h3>
+              <p>Information about gender equality, women's empowerment and international development targets.</p>
+              <a href="https://sdgs.un.org/goals/goal5" target="_blank" rel="noopener">Visit UN SDG 5 ↗</a>
+            </div>
+          </article>
+
+          <article class="source-item">
+            <span class="source-number">03</span>
+            <div>
+              <h3>UN Women</h3>
+              <p>Research and information about women's rights, political participation and gender equality.</p>
+              <a href="https://www.unwomen.org/" target="_blank" rel="noopener">Visit UN Women ↗</a>
+            </div>
+          </article>
+
+          <article class="source-item">
+            <span class="source-number">04</span>
+            <div>
+              <h3>Inter-Parliamentary Union</h3>
+              <p>Information and data about women in national parliaments around the world.</p>
+              <a href="https://www.ipu.org/" target="_blank" rel="noopener">Visit IPU ↗</a>
+            </div>
+          </article>
+
+          <article class="source-item">
+            <span class="source-number">05</span>
+            <div>
+              <h3>UNESCO</h3>
+              <p>Information about education, equal access to learning and development.</p>
+              <a href="https://www.unesco.org/" target="_blank" rel="noopener">Visit UNESCO ↗</a>
+            </div>
+          </article>
+
+          <article class="source-item">
+            <span class="source-number">06</span>
+            <div>
+              <h3>Wikimedia Commons</h3>
+              <p>Photographs used as visual references throughout this website. Individual image licences and attribution should be checked before final submission.</p>
+              <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Visit Wikimedia Commons ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SOURCE EVALUATION</p>
+            <h2>OPVL analysis</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid two">
+          <article class="feature-card">
+            <h3>Origin</h3>
+            <p>Identify who created the source, when it was published and which organisation produced it.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Purpose</h3>
+            <p>Consider why the source was created and what information it aims to communicate.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Value</h3>
+            <p>Explain how the source helps answer the research question, such as by providing comparable data.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Limitations</h3>
+            <p>Consider missing data, publication dates, definitions and whether the source presents only one perspective.</p>
+          </article>
+        </div>
+
+        <div class="citation-note">
+          <strong>Data note:</strong>
+          World Bank data may be updated or revised. The year selected on the website is the latest reporting year requested, but some countries may have an earlier available observation. Missing data is not treated as zero.
+        </div>
+      </section>
+
+      <!-- ABOUT ME -->
+      <section class="page" id="about">
+        <div class="page-intro">
+          <p class="eyebrow">CHAPTER 09 · THE RESEARCHER</p>
+          <h1>About Me</h1>
+          <p class="intro-text">The researcher behind Beyond the Divide.</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-photo-wrap">
+            <img id="aboutPhoto" src="IMG_4687.jpeg" alt="Nakshatra Veernala">
+            <p class="about-photo-note">MYP 3 · INTEGRATED HUMANITIES</p>
+          </div>
+
+          <div class="about-copy">
+            <p class="eyebrow">ABOUT THE RESEARCHER</p>
+            <h2>Nakshatra Veernala</h2>
+            <p>I created this website to investigate gender inequality and understand how women's political representation differs between countries.</p>
+            <p>Through this project, I explored data, compared countries and researched the social, economic, geographical and political factors connected to development.</p>
+            <p>I also looked at examples of women in India who have contributed to education, social justice and public participation.</p>
+            <p>My aim is to communicate why equal opportunities and meaningful participation matter for sustainable development.</p>
+            <p class="about-signature">Beyond the Divide.</p>
+          </div>
+        </div>
+
+        <div class="about-footer">
+          <span>NAKSHATRA VEERNALA</span>
+          <span>MYP 3 · 8H</span>
+          <span>INTEGRATED HUMANITIES</span>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <span>BEYOND THE DIVIDE</span>
+      <span>·</span>
+      <span>GENDER · GEOGRAPHY · DEVELOPMENT</span>
+    </footer>
+
+  </main>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
