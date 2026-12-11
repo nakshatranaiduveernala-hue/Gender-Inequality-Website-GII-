@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 :root {
@@ -33,9 +34,7 @@ body {
   line-height: 1.7;
 }
 
-button,
-select,
-input {
+button, select, input {
   font: inherit;
 }
 
@@ -118,7 +117,6 @@ a {
   text-align: left;
   padding: 12px 13px;
   border-radius: 5px;
-  cursor: pointer;
   font: 500 13px 'DM Sans', sans-serif;
   transition: background .2s, color .2s;
 }
@@ -165,7 +163,7 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 0 5.5%;
-  background: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.9);
 }
 
 .topbar-kicker,
@@ -205,14 +203,8 @@ a {
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* TYPOGRAPHY */
@@ -287,7 +279,6 @@ a {
   color: var(--navy);
   padding: 8px 13px;
   border-radius: 3px;
-  cursor: pointer;
   font: 600 11px 'DM Sans',sans-serif;
 }
 
@@ -311,6 +302,7 @@ a {
   align-items: center;
   gap: 23px;
   margin-top: 29px;
+  flex-wrap: wrap;
 }
 
 .hero-meta {
@@ -321,10 +313,12 @@ a {
   font-size: 9px;
   letter-spacing: 1.7px;
   color: #8290a0;
+  flex-wrap: wrap;
 }
 
 .hero-visual {
   position: relative;
+  min-width: 0;
 }
 
 .hero-image {
@@ -335,6 +329,7 @@ a {
   display: block;
   border-radius: 3px;
   filter: saturate(.7);
+  background: #e8edf3;
 }
 
 .image-caption {
@@ -448,6 +443,7 @@ a {
   border-radius: 5px;
   padding: 25px 27px;
   box-shadow: 0 5px 20px rgba(12,34,61,.03);
+  min-width: 0;
 }
 
 .info-card h3 {
@@ -540,7 +536,7 @@ a {
 
 .image-feature {
   position: relative;
-  margin-bottom: 40px;
+  margin: 25px 0 40px;
 }
 
 .image-feature img {
@@ -549,6 +545,7 @@ a {
   object-fit: cover;
   border-radius: 4px;
   display: block;
+  background: #e8edf3;
 }
 
 .image-feature-caption {
@@ -614,7 +611,7 @@ a {
 
 .country-banner {
   position: relative;
-  margin-bottom: 40px;
+  margin: 25px 0 40px;
 }
 
 .country-banner img {
@@ -624,6 +621,7 @@ a {
   display: block;
   border-radius: 4px;
   filter: saturate(.65);
+  background: #e8edf3;
 }
 
 .country-banner-text {
@@ -657,13 +655,14 @@ a {
   border: 1px solid var(--line);
   overflow: hidden;
   border-radius: 5px;
+  min-width: 0;
 }
 
 .leader-card img {
   width: 100%;
   height: 210px;
   object-fit: cover;
-  object-position: center;
+  object-position: center 25%;
   display: block;
   background: #e5eaf0;
 }
@@ -694,51 +693,6 @@ a {
   padding-top: 12px;
 }
 
-/* TIMELINE */
-
-.timeline {
-  border-left: 1px solid #cbd6e1;
-  margin-left: 15px;
-}
-
-.timeline-item {
-  display: grid;
-  grid-template-columns: 115px 1fr;
-  gap: 22px;
-  padding: 0 0 30px 28px;
-  position: relative;
-}
-
-.timeline-item:before {
-  content: '';
-  position: absolute;
-  left: -5px;
-  top: 7px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 2px solid var(--cream);
-}
-
-.timeline-date {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  color: var(--blue2);
-  font-weight: 700;
-}
-
-.timeline-item h3 {
-  font: 500 22px 'Playfair Display',serif;
-  margin: 0 0 8px;
-  color: var(--navy);
-}
-
-.timeline-item p {
-  margin: 0;
-  color: var(--muted);
-}
-
 /* CHARTS */
 
 .chart-card {
@@ -747,6 +701,7 @@ a {
   padding: 25px;
   border-radius: 5px;
   margin: 25px 0;
+  min-width: 0;
 }
 
 .chart-head {
@@ -790,6 +745,7 @@ a {
   height: 320px;
   position: relative;
   margin-top: 20px;
+  min-width: 0;
 }
 
 .chart-container.short {
@@ -830,6 +786,7 @@ table.data-table th,
 table.data-table td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);
+  white-space: nowrap;
 }
 
 table.data-table tr:hover td {
@@ -870,6 +827,7 @@ table.data-table tr:hover td {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
   font-size: 11px;
   color: var(--muted);
   padding: 18px 8px 5px;
@@ -884,7 +842,7 @@ table.data-table tr:hover td {
     #edf3f8,
     #b8cce0,
     #648db6,
-    #173f70,
+    #326da6,
     #071a35
   );
 }
@@ -914,6 +872,7 @@ table.data-table tr:hover td {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
   background: #edf3f8;
   border-left: 3px solid var(--gold);
   padding: 24px 28px;
@@ -947,6 +906,7 @@ table.data-table tr:hover td {
   display: grid;
   grid-template-columns: 1.1fr .9fr;
   gap: 18px;
+  margin-top: 22px;
 }
 
 .country-details h2 {
@@ -955,9 +915,10 @@ table.data-table tr:hover td {
 }
 
 .country-value {
-  font: 42px 'Playfair Display',serif;
+  font: 35px 'Playfair Display',serif;
   color: var(--gold);
   margin-top: 20px;
+  overflow-wrap: anywhere;
 }
 
 .country-year {
@@ -965,7 +926,7 @@ table.data-table tr:hover td {
   color: var(--muted);
 }
 
-/* SMALL IMAGE STRIPS */
+/* MINI IMAGE STRIPS */
 
 .mini-visual {
   display: flex;
@@ -982,6 +943,8 @@ table.data-table tr:hover td {
   height: 95px;
   object-fit: cover;
   border-radius: 3px;
+  flex: 0 0 auto;
+  background: #e8edf3;
 }
 
 .mini-visual p {
@@ -999,6 +962,7 @@ table.data-table tr:hover td {
   color: white;
   padding: 25px 30px;
   border-radius: 4px;
+  margin: 25px 0;
 }
 
 .criterion-letter {
@@ -1093,6 +1057,8 @@ table.data-table tr:hover td {
   max-height: 520px;
   background: var(--navy);
   border-radius: 4px;
+  display: block;
+  margin-top: 20px;
 }
 
 /* SOURCES */
@@ -1144,6 +1110,7 @@ table.data-table tr:hover td {
   background: #edf3f8;
   padding: 22px 25px;
   margin-top: 25px;
+  font-size: 13px;
 }
 
 /* ABOUT */
@@ -1163,6 +1130,7 @@ table.data-table tr:hover td {
   object-position: center 35%;
   border-radius: 5px;
   display: block;
+  background: #e8edf3;
 }
 
 .about-photo-note {
@@ -1197,20 +1165,7 @@ table.data-table tr:hover td {
   color: var(--muted);
   font-size: 10px;
   letter-spacing: 1.5px;
-}
-
-/* FOOTER */
-
-.footer {
-  border-top: 1px solid var(--line);
-  padding: 25px;
-  text-align: center;
-  color: #8593a3;
-  font-size: 9px;
-  letter-spacing: 2px;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 /* IMAGE FALLBACK */
@@ -1225,9 +1180,10 @@ table.data-table tr:hover td {
   padding: 20px;
   font-size: 12px;
   min-height: 100px;
+  object-fit: cover;
 }
 
-/* LEAFLET MAP */
+/* LEAFLET */
 
 .leaflet-container {
   font-family: 'DM Sans',sans-serif;
@@ -1238,6 +1194,30 @@ table.data-table tr:hover td {
   border-radius: 3px;
   box-shadow: var(--shadow);
   color: var(--navy);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 4px;
+}
+
+.leaflet-popup-content {
+  font-family: 'DM Sans',sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* FOOTER */
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 25px;
+  text-align: center;
+  color: #8593a3;
+  font-size: 9px;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
 }
 
 /* RESPONSIVE */
@@ -1261,6 +1241,11 @@ table.data-table tr:hover td {
 
   .about-layout {
     gap: 30px;
+  }
+
+  .content-wrap {
+    padding-left: 4%;
+    padding-right: 4%;
   }
 }
 
@@ -1288,10 +1273,7 @@ table.data-table tr:hover td {
     display: block;
   }
 
-  .topbar-kicker {
-    font-size: 8px;
-  }
-
+  .topbar-kicker,
   .topbar-tag {
     font-size: 8px;
   }
@@ -1405,6 +1387,8 @@ table.data-table tr:hover td {
 
   .indicator-definition {
     gap: 15px;
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .legend-gradient {
@@ -1414,5 +1398,51 @@ table.data-table tr:hover td {
   .about-footer {
     flex-direction: column;
     gap: 8px;
+  }
+
+  .image-feature img {
+    height: 250px;
+  }
+
+  .country-banner img {
+    height: 240px;
+  }
+
+  .country-banner-text {
+    left: 12px;
+    bottom: 12px;
+    padding: 14px;
+  }
+
+  .country-banner-text h2 {
+    font-size: 22px;
+  }
+
+  .mini-visual {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mini-visual img {
+    width: 100%;
+    height: 150px;
+  }
+
+  .criterion-banner {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .criterion-letter {
+    font-size: 42px;
+  }
+
+  .speech-card {
+    padding: 22px;
+  }
+
+  .source-item {
+    grid-template-columns: 35px 1fr;
+    padding: 17px;
   }
 }
