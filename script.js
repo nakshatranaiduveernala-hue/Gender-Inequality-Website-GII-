@@ -1,680 +1,246 @@
+"use strict";
 
-'use strict';
-
-/* ==========================================
+/* =========================================================
    BEYOND THE DIVIDE
-   Complete website functionality
-========================================== */
+   Interactive website script
+   ========================================================= */
 
-const $ = id => document.getElementById(id);
-const $$ = selector => [...document.querySelectorAll(selector)];
+const WB_BASE = "https://api.worldbank.org/v2";
+const WORLD_GEOJSON =
+  "https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson";
 
-const WORLD_BANK = 'https://api.worldbank.org/v2';
-
-const GEOJSON_URL =
-  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
-
-const OSM_TILES =
-  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+const MAIN_INDICATOR = "SG.GEN.PARL.ZS";
 
 const INDICATORS = {
-  'SG.GEN.PARL.ZS': {
-    name: 'Women in national parliaments (%)',
-    unit: '%',
-    description: 'Percentage of parliamentary seats held by women.',
-    shortUnit: '%'
+  "SG.GEN.PARL.ZS": {
+    name: "Women in national parliaments",
+    unit: "%",
+    description: "Percentage of national parliamentary seats held by women."
   },
-
-  'SP.ADO.TFRT': {
-    name: 'Adolescent fertility rate',
-    unit: 'births per 1,000 women ages 15–19',
-    description: 'Births per 1,000 women aged 15–19.',
-    shortUnit: 'births per 1,000'
+  "SP.ADO.TFRT": {
+    name: "Adolescent fertility rate",
+    unit: "births per 1,000",
+    description: "Births per 1,000 women aged 15–19."
   },
-
-  'SH.STA.MMRT': {
-    name: 'Maternal mortality ratio',
-    unit: 'deaths per 100,000 live births',
-    description: 'Maternal deaths per 100,000 live births.',
-    shortUnit: 'per 100,000'
+  "SH.STA.MMRT": {
+    name: "Maternal mortality ratio",
+    unit: "deaths per 100,000",
+    description: "Maternal deaths per 100,000 live births."
   }
 };
 
-const AGGREGATES = new Set([
-  'WLD','EUU','ARB','EAS','ECS','LCN','MEA','NAC',
-  'SAS','SSA','SSF','HIC','LIC','LMC','UMC','MIC',
-  'OED','EAP','ECA','EMU','FCS','HPC','IBD','IBT',
-  'IDA','IDB','IDX','LDC','LTE','MNA','PSS','PST',
-  'PRE','SST','TEA','TEC','TLA','TMN','TSA','TSS'
-]);
+const COUNTRY_CODES = {
+  "United States": "USA",
+  "United States of America": "USA",
+  "Russian Federation": "RUS",
+  "South Korea": "KOR",
+  "Korea, Rep.": "KOR",
+  "North Korea": "PRK",
+  "Korea, Dem. People's Rep.": "PRK",
+  "Iran": "IRN",
+  "Iran, Islamic Rep.": "IRN",
+  "Venezuela": "VEN",
+  "Venezuela, RB": "VEN",
+  "Vietnam": "VNM",
+  "Viet Nam": "VNM",
+  "Bolivia": "BOL",
+  "Bolivia (Plurinational State of)": "BOL",
+  "Tanzania": "TZA",
+  "Egypt": "EGY",
+  "Egypt, Arab Rep.": "EGY",
+  "Syria": "SYR",
+  "Syrian Arab Republic": "SYR",
+  "Brunei": "BRN",
+  "Brunei Darussalam": "BRN",
+  "Laos": "LAO",
+  "Lao PDR": "LAO",
+  "Moldova": "MDA",
+  "Moldova, Rep.": "MDA",
+  "Czech Republic": "CZE",
+  "Czechia": "CZE",
+  "Slovakia": "SVK",
+  "Slovak Republic": "SVK",
+  "Cape Verde": "CPV",
+  "Cabo Verde": "CPV",
+  "Ivory Coast": "CIV",
+  "Cote d'Ivoire": "CIV",
+  "Côte d'Ivoire": "CIV",
+  "Democratic Republic of the Congo": "COD",
+  "Congo, Dem. Rep.": "COD",
+  "Republic of the Congo": "COG",
+  "Congo, Rep.": "COG",
+  "Eswatini": "SWZ",
+  "Swaziland": "SWZ",
+  "The Gambia": "GMB",
+  "Gambia": "GMB",
+  "North Macedonia": "MKD",
+  "Macedonia": "MKD",
+  "Türkiye": "TUR",
+  "Turkey": "TUR",
+  "Türkiye": "TUR",
+  "Bahamas": "BHS",
+  "The Bahamas": "BHS",
+  "Micronesia": "FSM",
+  "Micronesia (Federated States of)": "FSM",
+  "Palestine": "PSE",
+  "West Bank and Gaza": "PSE",
+  "Taiwan": "TWN"
+};
 
-const COMPARE_CODES = [
-  'IND','RWA','SWE','USA','JPN',
-  'CAN','GBR','FRA','DEU','BRA',
-  'AUS','ZAF','NPL','BGD','PAK',
-  'MEX','ARG','CHN','IDN','NOR'
+const TREND_COUNTRIES = [
+  { code: "IND", name: "India" },
+  { code: "RWA", name: "Rwanda" },
+  { code: "SWE", name: "Sweden" },
+  { code: "USA", name: "United States" },
+  { code: "JPN", name: "Japan" }
 ];
 
-const YEARS = Array.from(
-  { length: 26 },
-  (_, index) => 2025 - index
-);
+const COMPARISON_COUNTRIES = [
+  { code: "RWA", name: "Rwanda" },
+  { code: "SWE", name: "Sweden" },
+  { code: "MEX", name: "Mexico" },
+  { code: "IND", name: "India" },
+  { code: "USA", name: "United States" },
+  { code: "JPN", name: "Japan" },
+  { code: "BRA", name: "Brazil" },
+  { code: "ZAF", name: "South Africa" },
+  { code: "GBR", name: "United Kingdom" },
+  { code: "PAK", name: "Pakistan" }
+];
 
-const formatNumber = value =>
-  Number(value).toLocaleString(undefined, {
-    maximumFractionDigits: 2
-  });
+const DATA_CACHE = new Map();
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[character]);
+let trendChart = null;
+let compareChart = null;
+let indicatorChart = null;
+let worldMap = null;
+let countryLayer = null;
+let currentMapData = {};
+let currentGeoJSON = null;
+let selectedCountry = null;
+let currentMapIndicator = MAIN_INDICATOR;
+
+/* =========================================================
+   SMALL HELPERS
+   ========================================================= */
+
+function byId(id) {
+  return document.getElementById(id);
 }
 
-function setText(id, value) {
-  const element = $(id);
-  if (element) element.textContent = value;
+function safeNumber(value) {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
 }
 
-async function fetchJSON(url) {
-  const response = await fetch(url);
+function formatValue(value, indicatorCode) {
+  const number = safeNumber(value);
 
-  if (!response.ok) {
-    throw new Error(`Request failed: ${response.status}`);
+  if (number === null) {
+    return "No data";
   }
 
-  return response.json();
+  const digits = indicatorCode === "SG.GEN.PARL.ZS" ? 1 : 1;
+  return number.toFixed(digits) +
+    (indicatorCode === "SG.GEN.PARL.ZS" ? "%" : "");
 }
 
-/* ==========================================
-   1. NAVIGATION
-========================================== */
-
-const navButtons = $$('.nav-button');
-const pages = $$('.page');
-
-let mapStarted = false;
-let trendStarted = false;
-
-function showPage(id) {
-  const target = $(id);
-
-  if (!target || !target.classList.contains('page')) {
-    return;
-  }
-
-  pages.forEach(page => {
-    page.classList.toggle('active', page.id === id);
-  });
-
-  navButtons.forEach(button => {
-    button.classList.toggle(
-      'active',
-      button.dataset.page === id
-    );
-  });
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-
-  $('sidebar')?.classList.remove('open');
-
-  if (id === 'indicator') {
-    if (!mapStarted) {
-      startMap();
-    } else if (map) {
-      setTimeout(() => map.invalidateSize(), 250);
-    }
-  }
-
-  if (id === 'trends' && !trendStarted) {
-    trendStarted = true;
-    loadTrend();
-    loadComparison();
-  }
-}
-
-navButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    showPage(button.dataset.page);
-  });
-});
-
-$$('[data-goto]').forEach(button => {
-  button.addEventListener('click', () => {
-    showPage(button.dataset.goto);
-  });
-});
-
-$('mobileMenu')?.addEventListener('click', () => {
-  $('sidebar')?.classList.toggle('open');
-});
-
-/* ==========================================
-   2. YEAR SELECTORS
-========================================== */
-
-function fillYears(id, selectedYear, minimum = 2000) {
-  const select = $(id);
+function getYearOptions(select, startYear = 2000, endYear = 2025, selectedYear = 2023) {
   if (!select) return;
 
-  const availableYears = YEARS.filter(
-    year => year >= minimum
-  );
+  select.innerHTML = "";
 
-  select.innerHTML = availableYears.map(year =>
-    `<option value="${year}">${year}</option>`
-  ).join('');
+  for (let year = endYear; year >= startYear; year--) {
+    const option = document.createElement("option");
+    option.value = String(year);
+    option.textContent = String(year);
 
-  select.value = String(selectedYear);
-
-  if (select.value !== String(selectedYear)) {
-    select.value = String(availableYears[0]);
-  }
-}
-
-fillYears('mapYear', 2023);
-fillYears('compareYear', 2023);
-fillYears('trendStart', 2000);
-fillYears('trendEnd', 2023);
-
-/* ==========================================
-   3. WORLD BANK DATA
-========================================== */
-
-async function fetchCountryValues(indicator, year) {
-  const startYear = Math.max(1960, year - 5);
-
-  const url =
-    `${WORLD_BANK}/country/all/indicator/${encodeURIComponent(indicator)}` +
-    `?date=${startYear}:${year}&format=json&per_page=2000`;
-
-  const payload = await fetchJSON(url);
-
-  const rows = Array.isArray(payload?.[1])
-    ? payload[1]
-    : [];
-
-  const latestByCountry = new Map();
-
-  rows.forEach(row => {
-    const code = row.countryiso3code;
-    const value = row.value === null ? null : Number(row.value);
-    const dataYear = Number(row.date);
-
-    if (!code || code.length !== 3) return;
-    if (AGGREGATES.has(code)) return;
-    if (!Number.isFinite(value)) return;
-    if (!Number.isFinite(dataYear)) return;
-    if (dataYear > year) return;
-
-    const previous = latestByCountry.get(code);
-
-    if (!previous || dataYear > previous.year) {
-      latestByCountry.set(code, {
-        code,
-        name: row.country?.value || code,
-        value,
-        year: dataYear
-      });
-    }
-  });
-
-  return [...latestByCountry.values()];
-}
-
-async function fetchSeries(
-  country,
-  indicator,
-  startYear,
-  endYear
-) {
-  const url =
-    `${WORLD_BANK}/country/${country}/indicator/${encodeURIComponent(indicator)}` +
-    `?date=${startYear}:${endYear}&format=json&per_page=2000`;
-
-  const payload = await fetchJSON(url);
-
-  return (payload?.[1] || [])
-    .filter(row => row.value !== null)
-    .map(row => ({
-      year: Number(row.date),
-      value: Number(row.value)
-    }))
-    .filter(row =>
-      Number.isFinite(row.year) &&
-      Number.isFinite(row.value)
-    )
-    .sort((a, b) => a.year - b.year);
-}
-
-/* ==========================================
-   4. IMAGE LOADING
-========================================== */
-
-function placeholderImage(img) {
-  const label = escapeHTML(
-    img.alt || 'Image unavailable'
-  ).slice(0, 70);
-
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg"
-      width="900" height="550" viewBox="0 0 900 550">
-      <rect width="900" height="550" fill="#e8edf3"/>
-      <path d="M0 420 L260 250 L430 370 L610 180 L900 410 L900 550 L0 550Z"
-        fill="#d3dfeb"/>
-      <circle cx="450" cy="190" r="55" fill="#b8c9d9"/>
-      <text x="450" y="490" text-anchor="middle"
-        font-family="Arial" font-size="25" fill="#526174">
-        ${label}
-      </text>
-    </svg>
-  `;
-
-  return 'data:image/svg+xml;charset=UTF-8,' +
-    encodeURIComponent(svg);
-}
-
-function setImageFallback(img) {
-  if (!img || img.dataset.fallbackShown === 'true') return;
-
-  img.dataset.fallbackShown = 'true';
-  img.src = placeholderImage(img);
-  img.classList.add('image-failed');
-}
-
-function scoreImage(title, query) {
-  const cleanTitle = title.toLowerCase();
-
-  const terms = query.toLowerCase()
-    .split(/\s+/)
-    .filter(term => term.length > 2);
-
-  let score = 0;
-
-  terms.forEach(term => {
-    if (cleanTitle.includes(term)) score += 2;
-  });
-
-  if (cleanTitle.includes('portrait')) score += 3;
-  if (cleanTitle.includes('photograph')) score += 1;
-  if (cleanTitle.includes('logo')) score -= 10;
-  if (cleanTitle.includes('map')) score -= 5;
-  if (cleanTitle.includes('flag')) score -= 5;
-  if (cleanTitle.includes('diagram')) score -= 5;
-
-  return score;
-}
-
-async function resolveCommonsImage(img) {
-  const query = img.dataset.commonsSearch;
-  if (!query) return;
-
-  img.loading = 'lazy';
-  img.decoding = 'async';
-
-  try {
-    const params = new URLSearchParams({
-      action: 'query',
-      generator: 'search',
-      gsrsearch: query,
-      gsrnamespace: '6',
-      gsrlimit: '8',
-      prop: 'imageinfo',
-      iiprop: 'url',
-      iiurlwidth: '1100',
-      format: 'json',
-      origin: '*'
-    });
-
-    const url =
-      `https://commons.wikimedia.org/w/api.php?${params}`;
-
-    const payload = await fetchJSON(url);
-
-    const results = Object.values(
-      payload?.query?.pages || {}
-    );
-
-    const candidates = results
-      .filter(page => page.imageinfo?.[0])
-      .sort((a, b) =>
-        scoreImage(b.title || '', query) -
-        scoreImage(a.title || '', query)
-      );
-
-    if (!candidates.length) {
-      setImageFallback(img);
-      return;
+    if (year === selectedYear) {
+      option.selected = true;
     }
 
-    let index = 0;
+    select.appendChild(option);
+  }
+}
 
-    function tryNextImage() {
-      if (index >= candidates.length) {
-        setImageFallback(img);
-        return;
-      }
+function setStatus(id, message) {
+  const element = byId(id);
+  if (element) element.textContent = message;
+}
 
-      const imageInfo =
-        candidates[index++].imageinfo[0];
+function getCountryCode(feature) {
+  const props = feature && feature.properties ? feature.properties : {};
 
-      const imageURL =
-        imageInfo.thumburl || imageInfo.url;
+  const possibleCodes = [
+    props["ISO3166-1-Alpha-3"],
+    props.ISO_A3,
+    props.ISO_A3_EH,
+    props.ADM0_A3,
+    props.iso_a3,
+    props.ISO3,
+    props.iso3,
+    props.SOV_A3
+  ];
 
-      if (!imageURL) {
-        tryNextImage();
-        return;
-      }
-
-      img.onerror = tryNextImage;
-      img.src = imageURL;
+  for (const code of possibleCodes) {
+    if (
+      typeof code === "string" &&
+      /^[A-Z]{3}$/.test(code) &&
+      code !== "-99"
+    ) {
+      return code;
     }
-
-    tryNextImage();
-
-  } catch (error) {
-    console.warn('Wikimedia image search failed:', query, error);
-    setImageFallback(img);
-  }
-}
-
-$$('img[data-commons-search]').forEach(img => {
-  resolveCommonsImage(img);
-});
-
-$$('img:not([data-commons-search])').forEach(img => {
-  img.addEventListener('error', () => {
-    if (img.id !== 'aboutPhoto') {
-      setImageFallback(img);
-    }
-  }, { once: true });
-});
-
-/* ==========================================
-   5. CHART MANAGEMENT
-========================================== */
-
-const charts = {};
-
-function destroyChart(id) {
-  if (charts[id]) {
-    charts[id].destroy();
-    delete charts[id];
-  }
-}
-
-function chartError(canvasId, message) {
-  const canvas = $(canvasId);
-  if (!canvas) return;
-
-  const parent = canvas.parentElement;
-
-  let note = parent.querySelector('.chart-error');
-
-  if (!note) {
-    note = document.createElement('p');
-    note.className = 'chart-error chart-foot';
-    parent.appendChild(note);
   }
 
-  note.textContent = message;
+  const name = getCountryName(feature);
+  return COUNTRY_CODES[name] || null;
 }
 
-function clearChartError(canvasId) {
-  const canvas = $(canvasId);
-
-  canvas?.parentElement
-    ?.querySelector('.chart-error')
-    ?.remove();
-}
-
-function drawBar(
-  canvasId,
-  labels,
-  values,
-  label,
-  horizontal = false
-) {
-  const canvas = $(canvasId);
-  if (!canvas) return;
-
-  if (!window.Chart) {
-    chartError(
-      canvasId,
-      'Chart.js could not load. Check your internet connection.'
-    );
-    return;
-  }
-
-  clearChartError(canvasId);
-  destroyChart(canvasId);
-
-  charts[canvasId] = new Chart(canvas, {
-    type: 'bar',
-
-    data: {
-      labels,
-
-      datasets: [{
-        label,
-        data: values,
-        backgroundColor: '#326da6',
-        hoverBackgroundColor: '#c6a45b',
-        borderWidth: 0,
-        borderRadius: 4,
-        barPercentage: 0.72
-      }]
-    },
-
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      indexAxis: horizontal ? 'y' : 'x',
-
-      plugins: {
-        legend: {
-          display: !horizontal,
-          position: 'bottom'
-        },
-
-        tooltip: {
-          callbacks: {
-            label: context =>
-              `${label}: ${formatNumber(context.raw)}`
-          }
-        }
-      },
-
-      scales: {
-        x: {
-          beginAtZero: true,
-          grid: {
-            color: 'rgba(7,26,53,.07)'
-          }
-        },
-
-        y: {
-          beginAtZero: !horizontal,
-          grid: {
-            color: 'rgba(7,26,53,.07)'
-          }
-        }
-      }
-    }
-  });
-}
-
-/* ==========================================
-   6. MAP SETUP
-========================================== */
-
-let map = null;
-let geoLayer = null;
-let mapRequestNumber = 0;
-
-let selectedIndicator = 'SG.GEN.PARL.ZS';
-let selectedYear = 2023;
-
-function setMapStatus(message) {
-  setText('mapStatus', message);
-}
-
-function startMap() {
-  if (mapStarted) return;
-
-  const mapElement = $('worldMap');
-
-  if (!mapElement) {
-    setMapStatus('The map container could not be found.');
-    return;
-  }
-
-  if (!window.L) {
-    setMapStatus(
-      'Leaflet could not load. Check your internet connection and reload.'
-    );
-    return;
-  }
-
-  mapStarted = true;
-
-  map = L.map(mapElement, {
-    minZoom: 1,
-    maxZoom: 6,
-    scrollWheelZoom: false,
-    worldCopyJump: true,
-    zoomControl: true
-  }).setView([20, 10], 2);
-
-  L.tileLayer(OSM_TILES, {
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    noWrap: true,
-    maxZoom: 6
-  }).addTo(map);
-
-  map.setMaxBounds([
-    [-85, -190],
-    [85, 190]
-  ]);
-
-  loadMapData();
-}
-
-/* ==========================================
-   7. COUNTRY MATCHING
-========================================== */
-
-function normaliseName(name) {
-  return String(name || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/[^a-z0-9]/g, '');
-}
-
-const COUNTRY_ALIASES = {
-  unitedstatesofamerica: 'unitedstates',
-  unitedrepublicoftanzania: 'tanzania',
-  democraticrepublicofthecongo: 'congodemocraticrepublic',
-  republicofthecongo: 'congorepublic',
-  russianfederation: 'russia',
-  iranislamicrepublicof: 'iran',
-  syrianarabrepublic: 'syria',
-  vietnamsocialistrepublic: 'vietnam',
-  laopeoplesdemocraticrepublic: 'laos',
-  republicofkorea: 'southkorea',
-  democraticpeoplesrepublicofkorea: 'northkorea',
-  bolivarianrepublicofvenezuela: 'venezuela',
-  plurinationalstateofbolivia: 'bolivia',
-  bruneidarussalam: 'brunei',
-  republicofmoldova: 'moldova',
-  cotedivoire: 'ivorycoast',
-  thebahamas: 'bahamas',
-  thegambia: 'gambia',
-  eswatini: 'swaziland',
-  northmacedonia: 'macedonia',
-  czechia: 'czechrepublic',
-  stateofpalestine: 'westbankandgaza',
-  palestine: 'westbankandgaza',
-  caboVerde: 'capeverde'
-};
-
-function getFeatureName(feature) {
-  const p = feature.properties || {};
+function getCountryName(feature) {
+  const props = feature && feature.properties ? feature.properties : {};
 
   return (
-    p.ADMIN ||
-    p.NAME ||
-    p.name ||
-    p.SOVEREIGNT ||
-    'Unknown country'
+    props.ADMIN ||
+    props.name ||
+    props.NAME ||
+    props.name_en ||
+    props.formal_en ||
+    "Unknown country"
   );
 }
 
-function getFeatureCodes(feature) {
-  const p = feature.properties || {};
-
-  return [
-    p.ISO_A3,
-    p.ISO_A3_EH,
-    p.ADM0_A3,
-    p.SOV_A3,
-    p.BRK_A3,
-    p.WB_A3
-  ].filter(code =>
-    code &&
-    code !== '-99' &&
-    /^[A-Z]{3}$/.test(String(code))
-  );
-}
-
-function findCountryData(feature, byCode, byName) {
-  const codes = getFeatureCodes(feature);
-
-  for (const code of codes) {
-    if (byCode.has(code)) {
-      return byCode.get(code);
-    }
+function getMapColor(value, breaks) {
+  if (value === null || value === undefined || !Number.isFinite(value)) {
+    return "#e6e9ec";
   }
 
-  const name = normaliseName(getFeatureName(feature));
-  const alias = COUNTRY_ALIASES[name] || name;
+  if (!breaks || breaks.length === 0) return "#416b8d";
 
-  return byName.get(name) ||
-    byName.get(alias) ||
-    null;
+  if (value <= breaks[0]) return "#e6edf2";
+  if (value <= breaks[1]) return "#b9cbd8";
+  if (value <= breaks[2]) return "#7f9eb5";
+  if (value <= breaks[3]) return "#416b8d";
+  return "#173f70";
 }
 
-/* ==========================================
-   8. MAP COLOURS AND LEGEND
-========================================== */
-
-function getQuantileBreaks(values) {
-  const sorted = [...values]
-    .filter(Number.isFinite)
+function calculateBreaks(values) {
+  const sorted = values
+    .filter(value => Number.isFinite(value))
     .sort((a, b) => a - b);
 
-  if (!sorted.length) {
-    return [0, 0, 0, 0];
-  }
+  if (!sorted.length) return [];
 
-  const percentile = p => {
+  function percentile(percent) {
     const index = Math.min(
       sorted.length - 1,
-      Math.floor((sorted.length - 1) * p)
+      Math.floor((sorted.length - 1) * percent)
     );
-
     return sorted[index];
-  };
+  }
 
   return [
     percentile(0.2),
@@ -684,536 +250,877 @@ function getQuantileBreaks(values) {
   ];
 }
 
-function getMapColour(value, breaks) {
-  if (!Number.isFinite(value)) {
-    return '#e5e9ee';
-  }
+function updateCountryTable(rows, tableId, indicatorCode) {
+  const table = byId(tableId);
+  if (!table) return;
 
-  if (value <= breaks[0]) return '#edf3f8';
-  if (value <= breaks[1]) return '#b8cce0';
-  if (value <= breaks[2]) return '#648db6';
-  if (value <= breaks[3]) return '#326da6';
+  const tbody = table.querySelector("tbody");
+  if (!tbody) return;
 
-  return '#071a35';
-}
+  tbody.innerHTML = "";
 
-function updateMapLegend(breaks, unit) {
-  const legend = $('mapLegend');
-  if (!legend) return;
-
-  legend.innerHTML = `
-    <span>Lower</span>
-    <span class="legend-gradient"></span>
-    <span>Higher</span>
-    <span class="legend-no-data"><i></i> No data</span>
-    <span class="chart-foot">
-      Breaks: ${breaks.map(formatNumber).join(' · ')}
-      ${escapeHTML(unit)}
-    </span>
-  `;
-}
-
-/* ==========================================
-   9. LOAD MAP DATA
-========================================== */
-
-async function loadMapData() {
-  if (!map) return;
-
-  const requestNumber = ++mapRequestNumber;
-
-  selectedIndicator =
-    $('mapIndicator')?.value || selectedIndicator;
-
-  selectedYear =
-    Number($('mapYear')?.value || selectedYear);
-
-  const info = INDICATORS[selectedIndicator];
-
-  if (!info) {
-    setMapStatus('Please select a valid indicator.');
+  if (!rows.length) {
+    tbody.innerHTML =
+      '<tr><td colspan="3">No data available for this selection.</td></tr>';
     return;
   }
 
-  setMapStatus(
-    `Loading ${info.name} for ${selectedYear}...`
-  );
+  rows.forEach(row => {
+    const tr = document.createElement("tr");
 
-  setText('indicatorHeading', info.name);
-  setText('indicatorDescription', info.description);
+    const countryCell = document.createElement("td");
+    countryCell.textContent = row.name;
 
-  try {
-    const [countryRows, geoJSON] = await Promise.all([
-      fetchCountryValues(selectedIndicator, selectedYear),
-      fetchJSON(GEOJSON_URL)
-    ]);
+    const valueCell = document.createElement("td");
+    valueCell.textContent = formatValue(row.value, indicatorCode);
 
-    if (requestNumber !== mapRequestNumber) return;
+    const yearCell = document.createElement("td");
+    yearCell.textContent = row.year || "—";
 
-    if (!Array.isArray(geoJSON?.features)) {
-      throw new Error('Country boundary data is invalid.');
-    }
+    tr.append(countryCell, valueCell, yearCell);
+    tbody.appendChild(tr);
+  });
+}
 
-    if (!countryRows.length) {
-      throw new Error('No country data was returned.');
-    }
+/* =========================================================
+   WORLD BANK DATA
+   ========================================================= */
 
-    const byCode = new Map();
-    const byName = new Map();
+async function getWorldBankData(indicatorCode, dateRange = "2000:2025") {
+  const cacheKey = indicatorCode + "|" + dateRange;
 
-    countryRows.forEach(row => {
-      byCode.set(row.code, row);
-      byName.set(normaliseName(row.name), row);
-    });
+  if (DATA_CACHE.has(cacheKey)) {
+    return DATA_CACHE.get(cacheKey);
+  }
 
-    const values = countryRows.map(row => row.value);
-    const breaks = getQuantileBreaks(values);
+  const url =
+    `${WB_BASE}/country/all/indicator/${encodeURIComponent(indicatorCode)}` +
+    `?date=${encodeURIComponent(dateRange)}&format=json&per_page=20000`;
 
-    const matched = new Set();
+  const response = await fetch(url);
 
-    if (geoLayer) {
-      geoLayer.remove();
-    }
+  if (!response.ok) {
+    throw new Error(`World Bank request failed: ${response.status}`);
+  }
 
-    geoLayer = L.geoJSON(geoJSON, {
-      style: feature => {
-        const row = findCountryData(
-          feature,
-          byCode,
-          byName
-        );
+  const json = await response.json();
 
-        if (row) matched.add(row.code);
+  if (!Array.isArray(json) || !Array.isArray(json[1])) {
+    throw new Error("The World Bank returned an unexpected data format.");
+  }
 
-        return {
-          fillColor: getMapColour(
-            row ? row.value : NaN,
-            breaks
-          ),
-          fillOpacity: row ? 0.9 : 0.55,
-          color: '#ffffff',
-          opacity: 1,
-          weight: 0.7
-        };
-      },
+  const records = json[1]
+    .filter(item => item && item.countryiso3code && item.country)
+    .map(item => ({
+      code: item.countryiso3code,
+      name: item.country.value,
+      year: Number(item.date),
+      value: safeNumber(item.value)
+    }))
+    .filter(item => /^[A-Z]{3}$/.test(item.code));
 
-      onEachFeature: (feature, layer) => {
-        const name = getFeatureName(feature);
+  DATA_CACHE.set(cacheKey, records);
+  return records;
+}
 
-        const row = findCountryData(
-          feature,
-          byCode,
-          byName
-        );
+async function getCountryIndicator(code, indicatorCode, dateRange = "2000:2025") {
+  const records = await getWorldBankData(indicatorCode, dateRange);
+  return records.filter(item => item.code === code);
+}
 
-        const tooltip = row
-          ? `${name}: ${formatNumber(row.value)} ${info.unit} (${row.year})`
-          : `${name}: No data available`;
+function latestAvailable(records) {
+  const available = records
+    .filter(item => item.value !== null)
+    .sort((a, b) => b.year - a.year);
 
-        layer.bindTooltip(tooltip, {
-          sticky: true
-        });
+  return available.length ? available[0] : null;
+}
 
-        layer.bindPopup(`
-          <strong>${escapeHTML(name)}</strong><br>
-          ${row
-            ? `${formatNumber(row.value)} ${escapeHTML(info.unit)}<br>Data year: ${row.year}`
-            : 'No data available for the selected period.'}
-        `);
+function getValueForYear(records, year) {
+  const match = records.find(item => item.year === Number(year));
+  return match ? match.value : null;
+}
 
-        layer.on('click', () => {
-          showCountry(name, row);
-        });
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
 
-        layer.on('mouseover', event => {
-          event.target.setStyle({
-            weight: 1.8,
-            color: '#c6a45b',
-            fillOpacity: 1
-          });
+const PAGE_TITLES = {
+  home: "Home",
+  issue: "The Issue",
+  india: "India",
+  trends: "Trends",
+  indicator: "Development Indicator",
+  "criterion-b": "Criterion B",
+  "criterion-c": "Criterion C",
+  "criterion-d": "Criterion D",
+  sources: "Sources",
+  about: "About Me"
+};
 
-          event.target.bringToFront();
-        });
+function showPage(pageId) {
+  const page = byId(pageId);
 
-        layer.on('mouseout', event => {
-          geoLayer.resetStyle(event.target);
-        });
-      }
-    }).addTo(map);
+  if (!page || !page.classList.contains("page")) {
+    return;
+  }
 
-    updateMapLegend(breaks, info.shortUnit);
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.toggle("active", section.id === pageId);
+  });
 
-    const bounds = geoLayer.getBounds();
+  document.querySelectorAll(".nav-button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
 
-    if (bounds.isValid()) {
-      map.fitBounds(bounds, {
-        padding: [8, 8]
-      });
-    }
+  const title = byId("currentPageTitle");
+  if (title) {
+    title.textContent = PAGE_TITLES[pageId] || "Beyond the Divide";
+  }
 
+  const sidebar = byId("sidebar");
+  if (sidebar) sidebar.classList.remove("open");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (pageId === "indicator" && worldMap) {
+    setTimeout(() => worldMap.invalidateSize(), 150);
+  }
+
+  if (pageId === "trends") {
     setTimeout(() => {
-      map?.invalidateSize();
-    }, 200);
+      if (trendChart) trendChart.resize();
+      if (compareChart) compareChart.resize();
+    }, 150);
+  }
+}
 
-    setMapStatus(
-      `${info.name} · Selected year: ${selectedYear}. ` +
-      `${matched.size} countries matched with available data. ` +
-      `Some countries may show earlier reporting years.`
-    );
+function setupNavigation() {
+  document.querySelectorAll(".nav-button").forEach(button => {
+    button.addEventListener("click", () => {
+      showPage(button.dataset.page);
+    });
+  });
 
-    setText('countryTitle', 'Select a country');
-    setText('countryDescription', info.description);
-    setText('countryValue', '—');
-    setText('countryYear', '');
+  document.querySelectorAll("[data-goto]").forEach(button => {
+    button.addEventListener("click", () => {
+      showPage(button.dataset.goto);
+    });
+  });
 
-    renderIndicatorChart(countryRows);
-    renderIndicatorTable(countryRows);
+  const mobileMenu = byId("mobileMenu");
+  if (mobileMenu) {
+    mobileMenu.addEventListener("click", () => {
+      byId("sidebar")?.classList.toggle("open");
+    });
+  }
 
+  document.addEventListener("click", event => {
+    const sidebar = byId("sidebar");
+    const menu = byId("mobileMenu");
+
+    if (
+      window.innerWidth <= 760 &&
+      sidebar &&
+      menu &&
+      !sidebar.contains(event.target) &&
+      !menu.contains(event.target)
+    ) {
+      sidebar.classList.remove("open");
+    }
+  });
+}
+
+/* =========================================================
+   WIKIMEDIA COMMONS IMAGES
+   ========================================================= */
+
+async function searchCommonsImage(query) {
+  const url = new URL("https://commons.wikimedia.org/w/api.php");
+
+  url.search = new URLSearchParams({
+    action: "query",
+    generator: "search",
+    gsrsearch: `filetype:bitmap ${query}`,
+    gsrlimit: "8",
+    gsrnamespace: "6",
+    prop: "imageinfo",
+    iiprop: "url",
+    iiurlwidth: "1000",
+    format: "json",
+    origin: "*"
+  }).toString();
+
+  const response = await fetch(url.toString());
+
+  if (!response.ok) {
+    throw new Error("Could not retrieve image search results.");
+  }
+
+  const json = await response.json();
+  const pages = json.query && json.query.pages
+    ? Object.values(json.query.pages)
+    : [];
+
+  const candidates = pages
+    .filter(page => page.imageinfo && page.imageinfo[0])
+    .map(page => ({
+      title: page.title || "",
+      url: page.imageinfo[0].thumburl || page.imageinfo[0].url || ""
+    }))
+    .filter(item => item.url);
+
+  if (!candidates.length) {
+    throw new Error("No image results were found.");
+  }
+
+  return candidates[0].url;
+}
+
+function makeImageFallback(img) {
+  img.classList.add("image-error");
+  img.removeAttribute("src");
+
+  const fallback = document.createElement("div");
+  fallback.className = "image-fallback";
+  fallback.textContent = img.alt || "Image unavailable";
+
+  img.insertAdjacentElement("afterend", fallback);
+  img.style.display = "none";
+}
+
+function loadCommonsImages() {
+  const images = document.querySelectorAll("img[data-commons-search]");
+
+  images.forEach(async img => {
+    const query = img.dataset.commonsSearch;
+    if (!query) return;
+
+    try {
+      const imageUrl = await searchCommonsImage(query);
+      img.src = imageUrl;
+
+      img.addEventListener("error", () => {
+        makeImageFallback(img);
+      }, { once: true });
+    } catch (error) {
+      console.warn("Image could not be loaded:", query, error);
+      makeImageFallback(img);
+    }
+  });
+}
+
+/* =========================================================
+   INDIA LIVE STATISTIC
+   ========================================================= */
+
+async function loadIndiaValue() {
+  try {
+    const records = await getCountryIndicator("IND", MAIN_INDICATOR);
+    const latest = latestAvailable(records);
+
+    if (!latest) {
+      byId("indiaValue").textContent = "No data";
+      byId("indiaYear").textContent = "No available observation";
+      return;
+    }
+
+    byId("indiaValue").textContent = formatValue(latest.value, MAIN_INDICATOR);
+    byId("indiaYear").textContent = `Latest available year: ${latest.year}`;
   } catch (error) {
-    if (requestNumber !== mapRequestNumber) return;
-
-    console.error('Map loading error:', error);
-
-    setMapStatus(
-      'The map data could not load. Check your connection and try Update map again. No data has been invented.'
-    );
+    console.error(error);
+    byId("indiaValue").textContent = "Unavailable";
+    byId("indiaYear").textContent = "Could not load World Bank data";
   }
 }
 
-/* ==========================================
-   10. COUNTRY INFORMATION PANEL
-========================================== */
+/* =========================================================
+   CHART DEFAULTS
+   ========================================================= */
 
-function showCountry(name, row) {
-  const info = INDICATORS[selectedIndicator];
+function chartDefaults() {
+  if (!window.Chart) return;
 
-  setText('countryTitle', name);
-  setText('countryDescription', info.description);
-
-  setText(
-    'countryValue',
-    row
-      ? `${formatNumber(row.value)} ${info.unit}`
-      : 'No data'
-  );
-
-  setText(
-    'countryYear',
-    row
-      ? `Reported year: ${row.year} · Country code: ${row.code}`
-      : 'No reported value is available for this country in the selected period.'
-  );
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.font.size = 11;
+  Chart.defaults.color = "#687789";
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Chart.defaults.plugins.legend.labels.boxWidth = 8;
+  Chart.defaults.plugins.tooltip.backgroundColor = "#071a35";
+  Chart.defaults.plugins.tooltip.padding = 11;
+  Chart.defaults.plugins.tooltip.titleFont = {
+    family: "'DM Sans', sans-serif",
+    weight: "700"
+  };
 }
 
-/* ==========================================
-   11. INDICATOR CHART AND TABLE
-========================================== */
-
-function renderIndicatorChart(rows) {
-  const highest = [...rows]
-    .sort((a, b) => b.value - a.value)
-    .slice(0, 10);
-
-  drawBar(
-    'indicatorChart',
-    highest.map(row => row.name),
-    highest.map(row => row.value),
-    INDICATORS[selectedIndicator].name,
-    true
-  );
+function makeLineDataset(label, values) {
+  return {
+    label,
+    data: values,
+    borderWidth: 2.5,
+    pointRadius: 2,
+    pointHoverRadius: 5,
+    tension: 0.28,
+    fill: false,
+    spanGaps: true
+  };
 }
 
-function renderIndicatorTable(rows) {
-  const sorted = [...rows].sort(
-    (a, b) => b.value - a.value
-  );
+/* =========================================================
+   TRENDS CHART
+   ========================================================= */
 
-  const highest = sorted.slice(0, 10);
-  const lowest = sorted.slice(-10).reverse();
+async function loadTrendChart() {
+  const canvas = byId("trendChart");
+  if (!canvas || !window.Chart) return;
 
-  const selected = [...highest, ...lowest].filter(
-    (row, index, array) =>
-      array.findIndex(item => item.code === row.code) === index
-  );
-
-  const container = $('indicatorTable');
-  if (!container) return;
-
-  container.innerHTML = `
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Country</th>
-          <th>Code</th>
-          <th>Data year</th>
-          <th>${escapeHTML(INDICATORS[selectedIndicator].shortUnit)}</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        ${selected.map(row => `
-          <tr>
-            <td>${escapeHTML(row.name)}</td>
-            <td>${escapeHTML(row.code)}</td>
-            <td>${row.year}</td>
-            <td>${formatNumber(row.value)}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>
-
-    <p class="chart-foot">
-      Showing the ten highest and ten lowest available country values.
-      Missing values are not treated as zero.
-    </p>
-  `;
-}
-
-/* ==========================================
-   12. MAP CONTROLS
-========================================== */
-
-$('mapLoad')?.addEventListener('click', () => {
-  if (!mapStarted) {
-    startMap();
-  } else {
-    loadMapData();
-  }
-});
-
-$('mapIndicator')?.addEventListener('change', () => {
-  selectedIndicator = $('mapIndicator').value;
-
-  const info = INDICATORS[selectedIndicator];
-
-  setText('indicatorHeading', info.name);
-  setText('indicatorDescription', info.description);
-});
-
-$('mapYear')?.addEventListener('change', () => {
-  selectedYear = Number($('mapYear').value);
-});
-
-/* ==========================================
-   13. WORLD TREND CHART
-========================================== */
-
-async function loadTrend() {
-  const startYear = Number(
-    $('trendStart')?.value || 2000
-  );
-
-  const endYear = Number(
-    $('trendEnd')?.value || 2023
-  );
-
-  if (startYear > endYear) {
-    chartError(
-      'trendChart',
-      'The start year must be earlier than or equal to the end year.'
-    );
-    return;
-  }
+  setStatus("trendStatus", "Retrieving country data from the World Bank…");
 
   try {
-    const series = await fetchSeries(
-      'WLD',
-      'SG.GEN.PARL.ZS',
-      startYear,
-      endYear
+    const startYear = Number(byId("trendStart").value || 2000);
+    const endYear = Number(byId("trendEnd").value || 2025);
+
+    if (startYear > endYear) {
+      setStatus("trendStatus", "The starting year must be earlier than the ending year.");
+      return;
+    }
+
+    const allRecords = await getWorldBankData(
+      MAIN_INDICATOR,
+      `${startYear}:${endYear}`
     );
 
-    if (!series.length) {
-      throw new Error('No world trend values returned.');
+    const years = [];
+    for (let year = startYear; year <= endYear; year++) {
+      years.push(year);
     }
 
-    if (!window.Chart) {
-      throw new Error('Chart.js could not load.');
+    const datasets = [];
+
+    for (const country of TREND_COUNTRIES) {
+      const countryRecords = allRecords.filter(
+        record => record.code === country.code
+      );
+
+      const values = years.map(year => {
+        return getValueForYear(countryRecords, year);
+      });
+
+      datasets.push(makeLineDataset(country.name, values));
     }
 
-    clearChartError('trendChart');
-    destroyChart('trendChart');
+    if (trendChart) {
+      trendChart.destroy();
+    }
 
-    charts.trendChart = new Chart(
-      $('trendChart'),
-      {
-        type: 'line',
-
-        data: {
-          labels: series.map(item => item.year),
-
-          datasets: [{
-            label: 'World aggregate (%)',
-            data: series.map(item => item.value),
-            borderColor: '#326da6',
-            backgroundColor: 'rgba(50,109,166,.12)',
-            fill: true,
-            tension: 0.22,
-            pointRadius: 3,
-            pointHoverRadius: 6
-          }]
+    trendChart = new Chart(canvas, {
+      type: "line",
+      data: {
+        labels: years,
+        datasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: "index",
+          intersect: false
         },
-
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-
-          plugins: {
-            legend: {
-              position: 'bottom'
-            },
-
-            tooltip: {
-              callbacks: {
-                label: context =>
-                  `Women in parliament: ${formatNumber(context.raw)}%`
+        plugins: {
+          legend: {
+            position: "bottom"
+          },
+          tooltip: {
+            callbacks: {
+              label: context => {
+                const value = context.parsed.y;
+                return `${context.dataset.label}: ${
+                  value === null ? "No data" : value.toFixed(1) + "%"
+                }`;
               }
             }
-          },
-
-          scales: {
-            y: {
-              beginAtZero: true,
-
-              title: {
-                display: true,
-                text: 'Women in parliamentary seats (%)'
-              }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            suggestedMax: 50,
+            title: {
+              display: true,
+              text: "Seats held by women (%)"
             },
-
-            x: {
-              title: {
-                display: true,
-                text: 'Year'
-              }
+            grid: {
+              color: "rgba(7,26,53,.07)"
+            }
+          },
+          x: {
+            title: {
+              display: true,
+              text: "Year"
+            },
+            grid: {
+              display: false
             }
           }
         }
       }
+    });
+
+    setStatus(
+      "trendStatus",
+      "Source: World Bank, indicator SG.GEN.PARL.ZS. Missing values are shown as gaps rather than being treated as zero."
     );
-
   } catch (error) {
-    console.error('Trend chart error:', error);
-
-    chartError(
-      'trendChart',
-      'Trend data could not load. Check your connection and try again.'
+    console.error("Trend chart error:", error);
+    setStatus(
+      "trendStatus",
+      "The trend data could not be loaded. Check your internet connection and try again."
     );
   }
 }
 
-$('trendLoad')?.addEventListener('click', loadTrend);
+/* =========================================================
+   COUNTRY COMPARISON CHART
+   ========================================================= */
 
-/* ==========================================
-   14. COUNTRY COMPARISON
-========================================== */
+async function loadComparisonChart() {
+  const canvas = byId("compareChart");
+  if (!canvas || !window.Chart) return;
 
-async function loadComparison() {
-  const year = Number(
-    $('compareYear')?.value || 2023
-  );
-
-  const container = $('compareTable');
-
-  if (container) {
-    container.textContent = 'Loading country comparison...';
-  }
+  const year = Number(byId("compareYear").value || 2023);
+  setStatus("compareStatus", "Loading country comparisons…");
 
   try {
-    const rows = await fetchCountryValues(
-      'SG.GEN.PARL.ZS',
-      year
+    const records = await getWorldBankData(
+      MAIN_INDICATOR,
+      `${year}:${year}`
     );
 
-    const byCode = new Map(
-      rows.map(row => [row.code, row])
-    );
+    const countryRows = COMPARISON_COUNTRIES.map(country => {
+      const record = records.find(item => item.code === country.code);
 
-    const selected = COMPARE_CODES
-      .map(code => byCode.get(code))
-      .filter(Boolean)
+      return {
+        name: country.name,
+        code: country.code,
+        value: record ? record.value : null,
+        year: record ? record.year : year
+      };
+    });
+
+    const availableRows = countryRows
+      .filter(row => row.value !== null)
       .sort((a, b) => b.value - a.value);
 
-    if (!selected.length) {
-      throw new Error('No comparison values available.');
+    const missingRows = countryRows.filter(row => row.value === null);
+
+    if (compareChart) {
+      compareChart.destroy();
     }
 
-    drawBar(
-      'compareChart',
-      selected.map(row => row.name),
-      selected.map(row => row.value),
-      `Women in parliament (%) · up to ${year}`,
-      true
+    compareChart = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels: availableRows.map(row => row.name),
+        datasets: [{
+          label: "Women in parliament (%)",
+          data: availableRows.map(row => row.value),
+          backgroundColor: "#416b8d",
+          borderColor: "#173f70",
+          borderWidth: 1,
+          borderRadius: 3,
+          maxBarThickness: 34
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: context => `${context.parsed.x.toFixed(1)}%`
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: "Seats held by women (%)"
+            },
+            grid: {
+              color: "rgba(7,26,53,.07)"
+            }
+          },
+          y: {
+            grid: { display: false }
+          }
+        }
+      }
+    });
+
+    updateCountryTable(
+      availableRows.map(row => ({
+        name: row.name,
+        value: row.value,
+        year: row.year
+      })).concat(
+        missingRows.map(row => ({
+          name: row.name,
+          value: null,
+          year: year
+        }))
+      ),
+      "compareTable",
+      MAIN_INDICATOR
     );
 
-    if (container) {
-      container.innerHTML = `
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Country</th>
-              <th>Data year</th>
-              <th>Women in parliament (%)</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            ${selected.map(row => `
-              <tr>
-                <td>${escapeHTML(row.name)}</td>
-                <td>${row.year}</td>
-                <td>${formatNumber(row.value)}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-
-        <p class="chart-foot">
-          Values are the latest available observations up to ${year}.
-          Countries without available data are omitted.
-        </p>
-      `;
-    }
-
+    setStatus(
+      "compareStatus",
+      `World Bank data for ${year}. Countries without a reported value for this year are listed as no data.`
+    );
   } catch (error) {
-    console.error('Comparison error:', error);
-
-    if (container) {
-      container.textContent =
-        'Comparison data could not load. Check your connection and try again.';
-    }
+    console.error("Comparison chart error:", error);
+    setStatus(
+      "compareStatus",
+      "Country comparison data could not be loaded. Please try again."
+    );
   }
 }
 
-$('compareLoad')?.addEventListener(
-  'click',
-  loadComparison
-);
+/* =========================================================
+   WORLD MAP
+   ========================================================= */
 
-/* ==========================================
-   15. LIBRARY AVAILABILITY
-========================================== */
+function initialiseMap() {
+  const mapElement = byId("worldMap");
 
-if (!window.Chart) {
-  $$('.chart-container').forEach(container => {
-    const note = document.createElement('p');
+  if (!mapElement || !window.L) {
+    setStatus("mapStatus", "The map library could not be loaded.");
+    return;
+  }
 
-    note.className = 'chart-foot';
+  if (worldMap) {
+    worldMap.remove();
+    worldMap = null;
+  }
+
+  worldMap = L.map("worldMap", {
+    zoomControl: true,
+    minZoom: 1.5,
+    maxZoom: 6,
+    worldCopyJump: true
+  }).setView([18, 10], 2);
+
+  L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png",
+    {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: "abcd",
+      maxZoom: 19
+    }
+  ).addTo(worldMap);
+
+  setTimeout(() => worldMap.invalidateSize(), 250);
+}
+
+async function loadGeoJSON() {
+  if (currentGeoJSON) return currentGeoJSON;
+
+  const response = await fetch(WORLD_GEOJSON);
+
+  if (!response.ok) {
+    throw new Error("Could not load world country boundaries.");
+  }
+
+  currentGeoJSON = await response.json();
+
+  if (!currentGeoJSON || !Array.isArray(currentGeoJSON.features)) {
+    throw new Error("The world map boundary file is not valid GeoJSON.");
+  }
+
+  return currentGeoJSON;
+}
+
+function updateMapLegend(indicatorCode, breaks) {
+  const legend = byId("mapLegend");
+  if (!legend) return;
+
+  const title = indicatorCode === MAIN_INDICATOR
+    ? "LOWER REPRESENTATION"
+    : "LOWER VALUE";
+
+  const end = indicatorCode === MAIN_INDICATOR
+    ? "HIGHER REPRESENTATION"
+    : "HIGHER VALUE";
+
+  legend.innerHTML = `
+    <span class="legend-title">${title}</span>
+    <span class="legend-swatch swatch-1"></span>
+    <span class="legend-swatch swatch-2"></span>
+    <span class="legend-swatch swatch-3"></span>
+    <span class="legend-swatch swatch-4"></span>
+    <span class="legend-swatch swatch-5"></span>
+    <span class="legend-title">${end}</span>
+  `;
+
+  if (breaks.length) {
+    const note = document.createElement("span");
+    note.className = "legend-values";
     note.textContent =
-      'Charts require Chart.js and an internet connection.';
+      `Scale values: ${breaks.map(value => value.toFixed(1)).join(" · ")}`;
+    legend.appendChild(note);
+  }
+}
 
-    container.appendChild(note);
+function showCountryDetails(feature, value, year, indicatorCode) {
+  const name = getCountryName(feature);
+  selectedCountry = {
+    name,
+    value,
+    year,
+    indicatorCode
+  };
+
+  const title = byId("countryTitle");
+  const description = byId("countryDescription");
+  const valueElement = byId("countryValue");
+  const yearElement = byId("countryYear");
+
+  if (title) title.textContent = name;
+
+  if (description) {
+    description.textContent = value === null
+      ? "There is no reported value for this country in the selected year."
+      : INDICATORS[indicatorCode].description;
+  }
+
+  if (valueElement) {
+    valueElement.textContent = formatValue(value, indicatorCode);
+  }
+
+  if (yearElement) {
+    yearElement.textContent = value === null
+      ? `No data for ${year}`
+      : `Year: ${year}`;
+  }
+}
+
+function mapFeatureStyle(feature, breaks) {
+  const code = getCountryCode(feature);
+  const value = code ? currentMapData[code] : null;
+
+  return {
+    fillColor: getMapColor(value, breaks),
+    weight: 0.65,
+    opacity: 1,
+    color: "#ffffff",
+    fillOpacity: value === null ? 0.45 : 0.88
+  };
+}
+
+function mapFeatureEvents(feature, layer, year, indicatorCode) {
+  const name = getCountryName(feature);
+  const code = getCountryCode(feature);
+  const value = code ? currentMapData[code] : null;
+
+  layer.bindTooltip(
+    value === null
+      ? `${name}: No data`
+      : `${name}: ${formatValue(value, indicatorCode)}`,
+    { sticky: true }
+  );
+
+  layer.on("click", () => {
+    showCountryDetails(feature, value, year, indicatorCode);
   });
 }
 
-if (!window.L) {
-  setMapStatus(
-    'The Leaflet map library did not load. Check your internet connection.'
-  );
+async function loadWorldMap() {
+  if (!worldMap) initialiseMap();
+  if (!worldMap) return;
+
+  const indicatorCode = byId("mapIndicator").value;
+  const year = Number(byId("mapYear").value || 2023);
+
+  currentMapIndicator = indicatorCode;
+  setStatus("mapStatus", "Loading country data and map boundaries…");
+
+  try {
+    const [records, geojson] = await Promise.all([
+      getWorldBankData(indicatorCode, `${year}:${year}`),
+      loadGeoJSON()
+    ]);
+
+    currentMapData = {};
+
+    records.forEach(record => {
+      if (record.value !== null) {
+        currentMapData[record.code] = record.value;
+      }
+    });
+
+    const values = Object.values(currentMapData);
+    const breaks = calculateBreaks(values);
+
+    if (countryLayer) {
+      worldMap.removeLayer(countryLayer);
+      countryLayer = null;
+    }
+
+    countryLayer = L.geoJSON(geojson, {
+      style: feature => mapFeatureStyle(feature, breaks),
+      onEachFeature: (feature, layer) => {
+        mapFeatureEvents(feature, layer, year, indicatorCode);
+      }
+    }).addTo(worldMap);
+
+    updateMapLegend(indicatorCode, breaks);
+
+    const count = values.length;
+    setStatus(
+      "mapStatus",
+      `${INDICATORS[indicatorCode].name} · ${year}. Data available for ${count} countries or territories. Grey areas indicate missing data. Click a country to view its value. Source: World Bank.`
+    );
+
+    if (selectedCountry) {
+      const matchingFeature = geojson.features.find(feature => {
+        return getCountryCode(feature) === selectedCountry.code;
+      });
+
+      if (matchingFeature) {
+        showCountryDetails(
+          matchingFeature,
+          currentMapData[selectedCountry.code] ?? null,
+          year,
+          indicatorCode
+        );
+      }
+    }
+
+    const rows = records
+      .filter(record => record.value !== null)
+      .sort((a, b) => b.value - a.value)
+      .slice(0, 35)
+      .map(record => ({
+        name: record.name,
+        value: record.value,
+        year: record.year
+      }));
+
+    updateCountryTable(rows, "indicatorTable", indicatorCode);
+
+    setTimeout(() => worldMap.invalidateSize(), 150);
+  } catch (error) {
+    console.error("Map loading error:", error);
+    setStatus(
+      "mapStatus",
+      "The map or data could not be loaded. Check your internet connection and try again."
+    );
+  }
 }
 
-/* ==========================================
-   16. START WEBSITE
-========================================== */
+/* =========================================================
+   MAP YEAR AND CHART SELECTORS
+   ========================================================= */
 
-showPage('home');
+function setupSelectors() {
+  const trendStart = byId("trendStart");
+  const trendEnd = byId("trendEnd");
+  const compareYear = byId("compareYear");
+  const mapYear = byId("mapYear");
+
+  getYearOptions(trendStart, 2000, 2025, 2000);
+  getYearOptions(trendEnd, 2000, 2025, 2024);
+  getYearOptions(compareYear, 2000, 2025, 2023);
+  getYearOptions(mapYear, 2000, 2025, 2023);
+
+  if (trendStart && trendEnd) {
+    trendStart.addEventListener("change", () => {
+      if (Number(trendStart.value) > Number(trendEnd.value)) {
+        trendEnd.value = trendStart.value;
+      }
+    });
+
+    trendEnd.addEventListener("change", () => {
+      if (Number(trendEnd.value) < Number(trendStart.value)) {
+        trendStart.value = trendEnd.value;
+      }
+    });
+  }
+
+  byId("trendLoad")?.addEventListener("click", loadTrendChart);
+  byId("compareLoad")?.addEventListener("click", loadComparisonChart);
+  byId("mapLoad")?.addEventListener("click", loadWorldMap);
+
+  byId("mapIndicator")?.addEventListener("change", () => {
+    const selected = byId("mapIndicator").value;
+    currentMapIndicator = selected;
+    setStatus(
+      "mapStatus",
+      `Selected: ${INDICATORS[selected].name}. Press Update map to load this indicator.`
+    );
+  });
+}
+
+/* =========================================================
+   IMAGE ERROR FALLBACK STYLING
+   ========================================================= */
+
+function addFallbackStyles() {
+  if (document.getElementById("imageFallbackStyles")) return;
+
+  const style = document.createElement("style");
+  style.id = "imageFallbackStyles";
+  style.textContent = `
+    .image-fallback {
+      min-height: 120px;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #e8eff6;
+      color: #173f70;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+    }
+    .legend-values {
+      width: 100%;
+      margin-top: 6px;
+      color: #687789;
+      text-align: center;
+      font-size: 9px;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+/* =========================================================
+   INITIAL STARTUP
+   ========================================================= */
+
+async function initialiseWebsite() {
+  setupNavigation();
+  setupSelectors();
+  chartDefaults();
+  addFallbackStyles();
+
+  loadCommonsImages();
+  loadIndiaValue();
+
+  initialiseMap();
+
+  // Load the main indicator map when the page opens.
+  await loadWorldMap();
+
+  // Prepare the two trend visualisations.
+  await Promise.allSettled([
+    loadTrendChart(),
+    loadComparisonChart()
+  ]);
+}
+
+document.addEventListener("DOMContentLoaded", initialiseWebsite);
